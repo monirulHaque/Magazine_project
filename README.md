@@ -48,3 +48,25 @@ npm run gen -- issue-00 --prompt "a lantern on a wet ghat at night" --aspect 3:4
 
 The key lives in `.env` (`GEMINI_API_KEY=…`), which is git-ignored and never sent to the browser.
 Image models need **billing enabled** on the key's Google project (the free tier has no image quota).
+
+## Version history (git)
+
+The workspace is a git repository. The studio autosaves to files, so git is your long-term undo:
+
+```powershell
+git status
+```
+
+```powershell
+git diff magazine/issues/issue-00/issue.json
+```
+
+```powershell
+git add -A; git commit -m "Issue 01: cover story layout"
+```
+
+```powershell
+git restore magazine/issues/issue-00/issue.json
+```
+
+The last command throws away uncommitted changes to that file. `.env` (your API key), `node_modules/` and `exports/` are never committed.

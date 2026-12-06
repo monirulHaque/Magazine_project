@@ -118,3 +118,9 @@ display Galada; sans Hind Siliguri. Add new classes to `theme.css` rather than l
 - The studio code is vanilla ES modules (`studio/public/js`): `render.js` (page renderer shared with PDF),
   `flow.js` (text threading), `canvas.js` (editor interactions), `print.js` (PDF/snapshot view),
   `studio/server.mjs` (API + file watcher), `studio/lib/gemini.mjs` (Nano Banana).
+
+## Git
+
+The folder is a git repository (branch `main`). Before a large layout change, check `git status`; if there are
+uncommitted changes, mention them so the user can commit first. Only commit when the user asks. Never stage `.env`.
+Use `git diff` to show the user what you changed in `issue.json` / stories / `theme.css`.
