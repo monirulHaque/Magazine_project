@@ -37,6 +37,9 @@ layout change in the app with Ctrl+Z.
 | `npm run snap -- <issue> --pages 4-7` | Render pages to PNG in `exports/snaps/` — **Read these images to see your layout** |
 | `npm run pdf -- <issue> --mode digital\|print\|marks` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks) |
 | `npm run gen -- <issue> --prompt "…" --aspect 3:4 --size 2K [--frame f-id] [--ref assets/x.png]` | Generate an image with Nano Banana; `--frame` puts it into that image frame |
+| `npm run gen-briefs -- <issue> [--dry] [--all]` | Generate Nano Banana art for every image frame that has an art brief (`prompt`) and whose picture is empty/placeholder/interim; places it in the frame |
+| `npm run extract-story -- file.pdf 26-29 out.md [--headings 10.5,13.5]` | Pull the running story text out of a laid-out Bangla PDF (fixes doubled vowel signs, column/band order, paragraphs) |
+| `npm run panel-art -- file.pdf 26 out.png [--trim-top 0.13] [--trim-bottom 0.2] [--min-size 120]` | Render a PDF page's comic panel as a PNG (caption text removed) |
 | `npm run darkroom -- in.png out.png` | Monochrome grain/scratch pass (Python) |
 | `npm run lint -- "magazine/issues/**/*.md"` | Bangla house-style checker (Python) |
 | `python scripts/placeholder_art.py out.png --size 1536x2048` | Moody placeholder image |
@@ -82,7 +85,7 @@ Common: `id` (unique, e.g. `f-xxxx`), `type`, `x`, `y`, `w`, `h`, optional `rota
 |---|---|
 | `text` + `story` | Flowing story text from `stories/<story>.md`. **All frames with the same `story` are threaded in page order** (then array order); text continues from one to the next. `columns`, `gutter` (mm) |
 | `text` + `text` | Inline Markdown in the box. Placeholders: `{{section.title}}`, `{{section.label}}`, `{{section.author}}`, `{{section.artist}}`, `{{section.hook}}`, `{{issue.title}}`, `{{issue.date}}`, `{{magazine.name}}`, `{{magazine.tagline}}`, `{{page.number}}` |
-| `image` | `src` (relative to the issue folder, e.g. `assets/gen/x.png`), `fit` cover/contain/fill, `posX`/`posY` (focus %), `scale` (≥1 zoom), `filter: {grayscale 0-1, contrast, brightness}`, `caption` (markdown), `alt` |
+| `image` | `prompt` = art brief for Nano Banana (used by the Images tab and `gen-briefs`), `src` (relative to the issue folder, e.g. `assets/gen/x.png`), `fit` cover/contain/fill, `posX`/`posY` (focus %), `scale` (≥1 zoom), `filter: {grayscale 0-1, contrast, brightness}`, `caption` (markdown), `alt` |
 | `shape` | A block (fill/stroke/css gradient), optional `text` |
 | `toc` | Auto contents list built from sections (`toc !== false`) |
 
@@ -113,7 +116,9 @@ display Galada; sans Hind Siliguri. Add new classes to `theme.css` rather than l
 - Ids: frames `f-…`, pages `p-…`, sections `s-…`; story ids are file names (a-z, 0-9, -).
 - Bangla text: Unicode only, Bangla Academy spelling, Bangla numerals in body text. Never let an image model render Bangla text: titles are always typeset.
 - Images: monochrome house style (see `style-prompt.txt`). Prompts in English work best. Keep the sidecar `.json` (it is the AI-credit record). In non-fiction, AI images must be captioned as reconstructions (পুনর্নির্মিত চিত্র).
-- Image generation costs money: don't generate images unless the user asks.
+- Image generation costs money: don't generate images unless the user asks. Give every new image frame a `prompt` (art brief) so `gen-briefs` can fill it later.
+- Asset sidecars with `"interim": true` or `"placeholder": true` mark stand-in art that `gen-briefs` will replace.
+- `assets/rohossholok/` holds panels taken from the owner's own রহস্যলোক PDF (Dec 2026), darkroomed as interim art.
 - Never read aloud, log or commit `.env`.
 - The studio code is vanilla ES modules (`studio/public/js`): `render.js` (page renderer shared with PDF),
   `flow.js` (text threading), `canvas.js` (editor interactions), `print.js` (PDF/snapshot view),

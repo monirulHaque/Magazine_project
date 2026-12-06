@@ -130,18 +130,18 @@
               "id": "f-toc",
               "type": "toc",
               "x": 14,
-              "y": 42,
+              "y": 40,
               "w": 148,
-              "h": 150
+              "h": 178
             },
             {
               "id": "f-contents-credits",
               "type": "text",
               "x": 14,
-              "y": 200,
+              "y": 220,
               "w": 148,
-              "h": 30,
-              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। চিত্র: AI-সহায়তায় তৈরি (Nano Banana); শিল্প-নির্দেশনা ও সম্পাদনা: সম্পাদকীয় দল।\n\nএই পাতার সব লেখা ও ছবি পরীক্ষামূলক।",
+              "h": 10,
+              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। চিত্র: রহস্যলোক-এর প্যানেল (অন্তর্বর্তী) ও Nano Banana-র জন্য প্রস্তুত আর্ট ব্রিফ।",
               "className": "credits"
             }
           ]
@@ -482,6 +482,568 @@
               "className": "flash",
               "style": {
                 "fontSize": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-classics",
+      "title": "ক্লাসিক বিশ্বসাহিত্য",
+      "kind": "front",
+      "toc": false,
+      "pages": [
+        {
+          "id": "p-classics",
+          "template": "full-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "folio": false,
+          "frames": [
+            {
+              "id": "f-classics-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 256,
+              "src": "assets/rohossholok/classics.png",
+              "fit": "cover",
+              "posX": 40,
+              "posY": 35,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A gaunt black cat with one blind eye sitting on a crumbling Victorian brick wall under a huge full moon, a thin speckled snake sliding along the top of the wall below it, foggy London rooftops and chimneys behind, distant snowy mountains faint on the horizon. Vertical full-page composition with a large calm dark area at the bottom for a title."
+            },
+            {
+              "id": "f-classics-fade",
+              "type": "shape",
+              "x": -3,
+              "y": 140,
+              "w": 186,
+              "h": 113,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
+            },
+            {
+              "id": "f-classics-stamp",
+              "type": "text",
+              "x": 14,
+              "y": 178,
+              "w": 80,
+              "h": 7,
+              "text": "খণ্ড ২",
+              "className": "stamp"
+            },
+            {
+              "id": "f-classics-title",
+              "type": "text",
+              "x": 14,
+              "y": 187,
+              "w": 148,
+              "h": 22,
+              "text": "# ক্লাসিক বিশ্বসাহিত্য",
+              "className": "title big"
+            },
+            {
+              "id": "f-classics-hook",
+              "type": "text",
+              "x": 14,
+              "y": 211,
+              "w": 140,
+              "h": 16,
+              "text": "পো-র গথিক আতঙ্ক, হোমসের বদ্ধ ঘরের রহস্য আর ওয়েলসের অদ্ভুত উপত্যকা।",
+              "className": "hook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-kalo-biral",
+      "title": "কালো বিড়াল",
+      "kind": "fiction",
+      "label": "ক্লাসিক · গথিক থ্রিলার",
+      "author": "মূল: এডগার অ্যালান পো (The Black Cat, ১৮৪৩) · বঙ্গানুবাদ: রহস্যলোক ডেস্ক",
+      "artist": "AI-সহায়তা",
+      "story": "kalo-biral",
+      "hook": "এক মাতাল খুনি, একচোখা বিড়াল আর একটি দেয়াল—যার ভেতরের শব্দ চাপা থাকেনি।",
+      "pages": [
+        {
+          "id": "p-kalo-open",
+          "template": "opener-top-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "frames": [
+            {
+              "id": "f-kalo-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 118,
+              "src": "assets/rohossholok/black-cat.png",
+              "fit": "cover",
+              "posY": 45,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A Victorian 1840s brick cellar at night: policemen's lanterns from the stairs throw hard light onto a freshly broken brick wall; bricks and plaster scattered on the floor; perched inside the dark hollow of the wall sits a large one-eyed black cat, mouth open in a hiss, its single eye gleaming, a faint pale gallows-shaped patch on its chest; below it only the pale outline of a woman's shoulder and hair in shadow, nothing gory. Wide composition, low viewpoint."
+            },
+            {
+              "id": "f-kalo-fade",
+              "type": "shape",
+              "x": -3,
+              "y": 78,
+              "w": 186,
+              "h": 40,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
+            },
+            {
+              "id": "f-kalo-stamp",
+              "type": "text",
+              "x": 18,
+              "y": 120,
+              "w": 120,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-kalo-title",
+              "type": "text",
+              "x": 18,
+              "y": 128,
+              "w": 148,
+              "h": 18,
+              "text": "# {{section.title}}",
+              "className": "title"
+            },
+            {
+              "id": "f-kalo-byline",
+              "type": "text",
+              "x": 18,
+              "y": 147,
+              "w": 148,
+              "h": 10,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-kalo-s1",
+              "type": "text",
+              "story": "kalo-biral",
+              "x": 18,
+              "y": 160,
+              "w": 148,
+              "h": 70,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-kalo-2",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-kalo-s2",
+              "type": "text",
+              "story": "kalo-biral",
+              "x": 14,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-kalo-3",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-kalo-s3",
+              "type": "text",
+              "story": "kalo-biral",
+              "x": 18,
+              "y": 18,
+              "w": 148,
+              "h": 110,
+              "columns": 2,
+              "gutter": 6
+            },
+            {
+              "id": "f-kalo-end-art",
+              "type": "image",
+              "x": -3,
+              "y": 134,
+              "w": 186,
+              "h": 119,
+              "src": "assets/rohossholok/gallows.png",
+              "fit": "cover",
+              "posY": 40,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "The morning after a house fire: smoking black ruins, and one freshly plastered bedroom wall still standing; on its white plaster the ghostly bas-relief of a gigantic cat with a rope around its neck; a small crowd of 1840s townspeople in coats and bonnets stares at it, one holding a lantern. Wide composition, smoke and ash in the air."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-fita",
+      "title": "চিত্রবিচিত্র ফিতের রহস্য",
+      "kind": "fiction",
+      "label": "ক্লাসিক · শার্লক হোমস রহস্য",
+      "author": "মূল: স্যার আর্থার কোনান ডয়েল (The Adventure of the Speckled Band, ১৮৯২) · বঙ্গানুবাদ: রহস্যলোক ডেস্ক",
+      "artist": "AI-সহায়তা",
+      "story": "chitrobichitro-fita",
+      "hook": "মৃত্যুর আগে জুলিয়া বলেছিল—“চিত্রবিচিত্র ফিতে!” বন্ধ ঘরে কী ঢুকেছিল?",
+      "pages": [
+        {
+          "id": "p-fita-open",
+          "template": "opener-top-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "frames": [
+            {
+              "id": "f-fita-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 112,
+              "src": "assets/rohossholok/speckled.png",
+              "fit": "cover",
+              "posY": 50,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A dark Victorian bedroom in an English country manor at 3 a.m.: a bell-rope hangs beside a small wall ventilator above a bed that is screwed to the floor; a thin speckled swamp adder slides down the rope toward the pillow; on the right a tall detective with a cane strikes at the rope by the light of a single struck match, his companion behind him with a revolver; moonlight through a window. Wide composition."
+            },
+            {
+              "id": "f-fita-fade",
+              "type": "shape",
+              "x": -3,
+              "y": 72,
+              "w": 186,
+              "h": 40,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
+            },
+            {
+              "id": "f-fita-stamp",
+              "type": "text",
+              "x": 14,
+              "y": 114,
+              "w": 120,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-fita-title",
+              "type": "text",
+              "x": 14,
+              "y": 122,
+              "w": 148,
+              "h": 18,
+              "text": "# {{section.title}}",
+              "className": "title"
+            },
+            {
+              "id": "f-fita-byline",
+              "type": "text",
+              "x": 14,
+              "y": 141,
+              "w": 148,
+              "h": 10,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-fita-s1",
+              "type": "text",
+              "story": "chitrobichitro-fita",
+              "x": 14,
+              "y": 154,
+              "w": 148,
+              "h": 76,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-fita-2",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-fita-s2",
+              "type": "text",
+              "story": "chitrobichitro-fita",
+              "x": 18,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-ondho",
+      "title": "অন্ধদের দেশ",
+      "kind": "fiction",
+      "label": "ক্লাসিক · রোমাঞ্চ ও সায়েন্স ফিকশন",
+      "author": "মূল: এইচ. জি. ওয়েলস (The Country of the Blind, ১৯০৪) · বঙ্গানুবাদ: রহস্যলোক ডেস্ক",
+      "artist": "AI-সহায়তা",
+      "story": "ondhoder-desh",
+      "hook": "যে উপত্যকায় কেউ চোখে দেখে না, সেখানে দৃষ্টি কি আশীর্বাদ, না রোগ?",
+      "pages": [
+        {
+          "id": "p-ondho-open",
+          "template": "opener-top-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "frames": [
+            {
+              "id": "f-ondho-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 118,
+              "src": "assets/rohossholok/blind.png",
+              "fit": "cover",
+              "posY": 50,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A lost valley high in the Andes enclosed by sheer snow-covered cliffs: windowless stone houses, villagers with closed sunken eyes walking calmly along low guide-walls with sticks, and at the edge of the valley a lone mountaineer in a torn coat looking up at the vast cliff and the first stars of dusk. Wide, epic scale, cold mountain air."
+            },
+            {
+              "id": "f-ondho-fade",
+              "type": "shape",
+              "x": -3,
+              "y": 78,
+              "w": 186,
+              "h": 40,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
+            },
+            {
+              "id": "f-ondho-stamp",
+              "type": "text",
+              "x": 14,
+              "y": 120,
+              "w": 120,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-ondho-title",
+              "type": "text",
+              "x": 14,
+              "y": 128,
+              "w": 148,
+              "h": 18,
+              "text": "# {{section.title}}",
+              "className": "title"
+            },
+            {
+              "id": "f-ondho-byline",
+              "type": "text",
+              "x": 14,
+              "y": 147,
+              "w": 148,
+              "h": 10,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-ondho-s1",
+              "type": "text",
+              "story": "ondhoder-desh",
+              "x": 14,
+              "y": 160,
+              "w": 148,
+              "h": 70,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-ondho-2",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-ondho-s2",
+              "type": "text",
+              "story": "ondhoder-desh",
+              "x": 18,
+              "y": 18,
+              "w": 71,
+              "h": 212,
+              "columns": 1
+            },
+            {
+              "id": "f-ondho-s3",
+              "type": "text",
+              "story": "ondhoder-desh",
+              "x": 95,
+              "y": 18,
+              "w": 71,
+              "h": 90,
+              "columns": 1
+            },
+            {
+              "id": "f-ondho-end-art",
+              "type": "image",
+              "x": 95,
+              "y": 114,
+              "w": 71,
+              "h": 116,
+              "src": "assets/rohossholok/climb.png",
+              "fit": "cover",
+              "posX": 58,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A lone mountaineer in a torn coat climbing a sheer icy cliff at night, clinging to the rock with bleeding hands, far below a dark hidden valley with tiny windowless houses, above him an enormous sky full of cold stars. Tall vertical composition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-rokto",
+      "title": "রক্তের অক্ষরে আঁকা",
+      "kind": "fiction",
+      "label": "ক্লাসিক · শার্লক হোমস উপন্যাস",
+      "author": "মূল: স্যার আর্থার কোনান ডয়েল (A Study in Scarlet, ১৮৮৭) · বঙ্গানুবাদ ও সংক্ষেপ: রহস্যলোক ডেস্ক",
+      "artist": "AI-সহায়তা",
+      "story": "rokter-okkhore-aka",
+      "hook": "খালি বাড়িতে এক মৃতদেহ, দেয়ালে রক্তে লেখা একটি শব্দ, আর মেঝেতে একটি বিয়ের আংটি।",
+      "pages": [
+        {
+          "id": "p-rokto-open",
+          "template": "opener-top-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "frames": [
+            {
+              "id": "f-rokto-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 108,
+              "src": "assets/rohossholok/scarlet.png",
+              "fit": "cover",
+              "posY": 50,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "An abandoned Victorian house in Brixton at night: peeling patterned wallpaper, a dark illegible smear of blood high on the wall, a gold wedding ring glinting on bare floorboards; a lean detective kneels with a magnifying glass while two police inspectors in bowler hats watch from the doorway; gaslight through a dusty window, fog outside. Wide composition. The wall smear must not form readable letters."
+            },
+            {
+              "id": "f-rokto-fade",
+              "type": "shape",
+              "x": -3,
+              "y": 68,
+              "w": 186,
+              "h": 40,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
+            },
+            {
+              "id": "f-rokto-stamp",
+              "type": "text",
+              "x": 14,
+              "y": 110,
+              "w": 120,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-rokto-title",
+              "type": "text",
+              "x": 14,
+              "y": 118,
+              "w": 148,
+              "h": 18,
+              "text": "# {{section.title}}",
+              "className": "title"
+            },
+            {
+              "id": "f-rokto-byline",
+              "type": "text",
+              "x": 14,
+              "y": 137,
+              "w": 148,
+              "h": 10,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-rokto-s1",
+              "type": "text",
+              "story": "rokter-okkhore-aka",
+              "x": 14,
+              "y": 150,
+              "w": 148,
+              "h": 80,
+              "columns": 2,
+              "gutter": 6,
+              "style": {
+                "fontSize": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "p-rokto-2",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-rokto-s2",
+              "type": "text",
+              "story": "rokter-okkhore-aka",
+              "x": 18,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 2,
+              "gutter": 6,
+              "style": {
+                "fontSize": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "p-rokto-3",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-rokto-s3",
+              "type": "text",
+              "story": "rokter-okkhore-aka",
+              "x": 14,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 2,
+              "gutter": 6,
+              "style": {
+                "fontSize": 10
               }
             }
           ]

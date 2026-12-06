@@ -32,6 +32,14 @@ export function renderImagesTab() {
   G.model ||= im.defaultModel || "gemini-nano-banana-2.1";
   G.size ||= im.defaultSize || "2K";
   const sel = selectedImageFrame();
+  // pre-fill the prompt with the selected frame's art brief (once per selection)
+  if (sel && sel.frame.id !== G.briefFrame) {
+    G.briefFrame = sel.frame.id;
+    if (sel.frame.prompt) {
+      G.prompt = sel.frame.prompt;
+      G.useSel = false; // a brief describes a new picture; don't edit the interim image
+    }
+  }
   panel.replaceChildren();
 
   // ----- generator -----

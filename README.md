@@ -44,6 +44,15 @@ npm run pdf -- issue-00 --mode print
 npm run gen -- issue-00 --prompt "a lantern on a wet ghat at night" --aspect 3:4 --size 2K
 ```
 
+## Art briefs
+
+Every image frame can carry an **art brief** (Properties → Art brief): the Nano Banana prompt for that frame.
+Selecting the frame pre-fills the Images tab with it. To generate all briefed frames that still hold interim art in one go:
+
+```powershell
+npm run gen-briefs -- issue-00
+```
+
 ## Nano Banana key
 
 The key lives in `.env` (`GEMINI_API_KEY=…`), which is git-ignored and never sent to the browser.

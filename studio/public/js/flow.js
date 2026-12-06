@@ -165,7 +165,7 @@ export async function flowAll(root, stories, base, isCancelled = () => false) {
     if (!r || isCancelled()) return null;
     report.stories[id] = r;
   }
-  for (const c of root.querySelectorAll(".frame-text > .frame-content:not(.flow)")) {
+  for (const c of root.querySelectorAll(".frame-text > .frame-content:not(.flow), .frame-toc > .frame-content")) {
     const fr = c.closest(".frame");
     const over = overflows(c);
     fr.classList.toggle("overflow", over);

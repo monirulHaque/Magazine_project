@@ -1,0 +1,6 @@
+{
+  "source": "রহস্যলোক, বর্ষ ১ সংখ্যা ১, page 28 (panel art)",
+  "process": "pdf_panel_art.py + darkroom.py",
+  "interim": true,
+  "note": "Replace with Nano Banana art: the frame has a prompt (art brief)."
+}

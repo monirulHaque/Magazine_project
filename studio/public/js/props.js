@@ -127,8 +127,13 @@ function frameProps({ frame: f, page, index }) {
     if (f.src && !opts.some((o) => o[0] === f.src)) opts.push([f.src, f.src]);
     g.append(
       row(field("Source", selectInput(f.src || "", opts, (v) => setFrame(id, (fr) => (fr.src = v))), true)),
+      field(
+        "Art brief (Nano Banana prompt for this frame)",
+        textArea(f.prompt, (v) => setFrame(id, (fr) => (v ? (fr.prompt = v) : delete fr.prompt), "prompt:" + id), { rows: 4, placeholder: "Describe the picture this frame needs. Used by the Images tab and `npm run gen-briefs`." }),
+        true
+      ),
       row(
-        btn("Choose / generate…", () => emit("open-tab", "images")),
+        btn(f.prompt ? "Generate from brief…" : "Choose / generate…", () => emit("open-tab", "images")),
         f.src ? btn("Darkroom", () => emit("darkroom", f.src, id)) : null
       ),
       row(

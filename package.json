@@ -10,7 +10,10 @@
     "check": "node scripts/check.mjs",
     "gen": "node scripts/nano-banana.mjs",
     "darkroom": "python scripts/darkroom.py",
-    "lint": "python scripts/bn_lint.py"
+    "lint": "python scripts/bn_lint.py",
+    "gen-briefs": "node scripts/gen-briefs.mjs",
+    "extract-story": "python scripts/pdf_story_extract.py",
+    "panel-art": "python scripts/pdf_panel_art.py"
   },
   "dependencies": {
     "@fontsource/anek-bangla": "^5.3.0",
