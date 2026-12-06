@@ -1,0 +1,86 @@
+{
+  "label": "Cover",
+  "description": "Full-bleed art, masthead, coverlines",
+  "order": 2,
+  "mirror": false,
+  "page": {
+    "className": "dark",
+    "bg": "#0B0B0C",
+    "folio": false,
+    "frames": [
+      {
+        "type": "image",
+        "x": -3,
+        "y": -3,
+        "w": 186,
+        "h": 256,
+        "src": "",
+        "fit": "cover",
+        "filter": {
+          "grayscale": 1
+        }
+      },
+      {
+        "type": "shape",
+        "x": -3,
+        "y": -3,
+        "w": 186,
+        "h": 70,
+        "css": "background: linear-gradient(to bottom, rgba(11,11,12,.85), rgba(11,11,12,0));"
+      },
+      {
+        "type": "shape",
+        "x": -3,
+        "y": 160,
+        "w": 186,
+        "h": 93,
+        "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), rgba(11,11,12,.92) 60%);"
+      },
+      {
+        "type": "text",
+        "x": 14,
+        "y": 12,
+        "w": 152,
+        "h": 28,
+        "text": "{{magazine.name}}",
+        "className": "masthead center"
+      },
+      {
+        "type": "text",
+        "x": 14,
+        "y": 42,
+        "w": 152,
+        "h": 6,
+        "text": "{{magazine.tagline}}",
+        "className": "tagline center"
+      },
+      {
+        "type": "text",
+        "x": 14,
+        "y": 52,
+        "w": 152,
+        "h": 5,
+        "text": "{{issue.title}} · {{issue.date}}",
+        "className": "issue-line center"
+      },
+      {
+        "type": "text",
+        "x": 14,
+        "y": 188,
+        "w": 110,
+        "h": 46,
+        "text": "### কভার লাইন\n\nছোট বিবরণ",
+        "className": "coverline"
+      },
+      {
+        "type": "text",
+        "x": 154,
+        "y": 222,
+        "w": 12,
+        "h": 12,
+        "text": "১৬+",
+        "className": "age-badge"
+      }
+    ]
+  }
+}

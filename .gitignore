@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+exports/
+*.tmp
+magazine/issues/*/assets/_trash/
+__pycache__/

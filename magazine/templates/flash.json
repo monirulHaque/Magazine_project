@@ -1,0 +1,58 @@
+{
+  "label": "Flash fiction (1 page)",
+  "order": 60,
+  "page": {
+    "frames": [
+      {
+        "type": "image",
+        "x": 18,
+        "y": 18,
+        "w": 56,
+        "h": 56,
+        "src": "",
+        "fit": "cover",
+        "filter": {
+          "grayscale": 1
+        }
+      },
+      {
+        "type": "text",
+        "x": 80,
+        "y": 22,
+        "w": 86,
+        "h": 7,
+        "text": "{{section.label}}",
+        "className": "stamp"
+      },
+      {
+        "type": "text",
+        "x": 80,
+        "y": 30,
+        "w": 86,
+        "h": 30,
+        "text": "# {{section.title}}",
+        "className": "title"
+      },
+      {
+        "type": "text",
+        "x": 80,
+        "y": 62,
+        "w": 86,
+        "h": 6,
+        "text": "{{section.author}}",
+        "className": "byline"
+      },
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 84,
+        "w": 148,
+        "h": 146,
+        "columns": 1,
+        "gutter": 6,
+        "className": "flash"
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+# অন্ধকারনামা — magazine workspace (guide for Claude Code)
+
+This folder is a Bangla dark-horror/mystery monthly magazine **and** the local layout studio used to build it.
+The full editorial plan is in `Magazine_Master_Plan.md`. The owner writes text with Claude and makes images with
+Nano Banana (Gemini image models). Translations and audio are out of scope for now.
+
+## How the pieces fit
+
+```
+magazine/                    ← THE MAGAZINE (data; edit these)
+  magazine.json              trim size, margins, columns, fonts, image models
+  theme.css                  the magazine's look: frame/page classes (title, stamp, byline, dark, case-box…)
+  fonts.css                  Bangla fonts (local, from node_modules/@fontsource)
+  style-prompt.txt           house style appended to Nano Banana prompts
+  templates/*.json           page templates (+ _sections.json = section presets)
+  issues/<issue-id>/
+    issue.json               layout: sections → pages → frames
+    stories/<story-id>.md    flowing text (Markdown, Bangla)
+    assets/                  images (gen/ = Nano Banana, uploads/, placeholders/) + sidecar .json metadata
+  ai-log.csv                 log of every generated image (AI credit record)
+studio/                      ← THE APP (node server + vanilla JS front end; no build step)
+scripts/                     ← CLI tools (below)
+exports/                     ← PDFs and page snapshots (git-ignored)
+.env                         ← GEMINI_API_KEY (secret: never print, commit or copy it)
+```
+
+The studio (`npm run studio`, http://localhost:4321) watches `magazine/` and **live-reloads** any change you make
+to these files, so editing JSON/Markdown/CSS here updates the open app within a second. The user can undo your
+layout change in the app with Ctrl+Z.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run studio` | Start the layout app and open the browser |
+| `npm run check -- <issue>` | Lay out the issue in headless Chrome; report overflowing stories, missing images, frames outside bleed. Exit code 2 if something is wrong |
+| `npm run snap -- <issue> --pages 4-7` | Render pages to PNG in `exports/snaps/` — **Read these images to see your layout** |
+| `npm run pdf -- <issue> --mode digital\|print\|marks` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks) |
+| `npm run gen -- <issue> --prompt "…" --aspect 3:4 --size 2K [--frame f-id] [--ref assets/x.png]` | Generate an image with Nano Banana; `--frame` puts it into that image frame |
+| `npm run darkroom -- in.png out.png` | Monochrome grain/scratch pass (Python) |
+| `npm run lint -- "magazine/issues/**/*.md"` | Bangla house-style checker (Python) |
+| `python scripts/placeholder_art.py out.png --size 1536x2048` | Moody placeholder image |
+
+On Windows, `npm run` splits arguments at commas; the scripts re-join `--pages 1,4-5,7`, so that form is fine.
+
+**Workflow for layout requests:** edit `issue.json` / stories / `theme.css` → `npm run check -- <issue>` →
+`npm run snap -- <issue> --pages <the pages you touched>` → Read the PNGs → fix → repeat. Don't claim a layout
+works until you have looked at the snapshot.
+
+## issue.json schema
+
+```jsonc
+{
+  "id": "issue-00", "title": "সংখ্যা ০ · নমুনা", "number": 0, "date": "ফাল্গুন ১৪৩৩",
+  "folio": { "offset": 0 },              // page-number offset (0 → cover is page 1)
+  "sections": [{
+    "id": "s-kheya",                     // unique
+    "title": "শেষ খেয়ার যাত্রী", "label": "গল্প · লোকজ হরর", "author": "…", "artist": "…", "hook": "…",
+    "kind": "cover|front|fiction|nonfiction|comic|community|back|other",
+    "story": "shesh-kheyar-jatri",       // default story for new story frames in this section
+    "toc": false,                        // omit/true = listed in the auto contents
+    "runningTitle": "…", "className": "…",
+    "pages": [{
+      "id": "p-kheya-open", "template": "opener-text",   // template = informational
+      "className": "dark", "bg": "#0B0B0C", "bgImage": "assets/…", "folio": false,
+      "frames": [ /* see below; array order = stacking order (last is on top) */ ]
+    }]
+  }]
+}
+```
+
+Page order = sections in order, pages in order. Page 1 (index 0) is a **right-hand** page; even page numbers are
+left-hand. Spreads are (2,3), (4,5)…
+
+### Frames (all units are millimetres from the top-left of the TRIM; trim = 180 × 250 mm)
+
+Common: `id` (unique, e.g. `f-xxxx`), `type`, `x`, `y`, `w`, `h`, optional `rotate`, `locked`, `name`,
+`className` (space-separated theme classes), `css` (extra inline CSS), and
+`style: { fill, color, stroke, strokeWidth (pt), radius (mm), opacity, blend, padding (mm), fontSize (pt), lineHeight, align, vAlign, font }`.
+
+| type | fields |
+|---|---|
+| `text` + `story` | Flowing story text from `stories/<story>.md`. **All frames with the same `story` are threaded in page order** (then array order); text continues from one to the next. `columns`, `gutter` (mm) |
+| `text` + `text` | Inline Markdown in the box. Placeholders: `{{section.title}}`, `{{section.label}}`, `{{section.author}}`, `{{section.artist}}`, `{{section.hook}}`, `{{issue.title}}`, `{{issue.date}}`, `{{magazine.name}}`, `{{magazine.tagline}}`, `{{page.number}}` |
+| `image` | `src` (relative to the issue folder, e.g. `assets/gen/x.png`), `fit` cover/contain/fill, `posX`/`posY` (focus %), `scale` (≥1 zoom), `filter: {grayscale 0-1, contrast, brightness}`, `caption` (markdown), `alt` |
+| `shape` | A block (fill/stroke/css gradient), optional `text` |
+| `toc` | Auto contents list built from sections (`toc !== false`) |
+
+Geometry helpers (default `magazine.json`): margins top 18, bottom 20, inside 18, outside 14.
+- Right-hand page margin box: x 18 → 166 (w 148), y 18 → 230 (h 212).
+- Left-hand page margin box: x 14 → 162 (w 148).
+- Full bleed: x −3, y −3, w 186, h 256. Six columns, 4 mm gutter.
+- Template coordinates are for right-hand pages and are mirrored for left pages (`x' = 180 − x − w`).
+
+### Stories (stories/<id>.md)
+
+Markdown with optional front matter (`dropcap: true`). Blank line = new paragraph. `## ` heading, `> ` quote,
+`---` scene break, `![caption](assets/x.png)` figure, raw HTML allowed:
+`<div class="pullquote">…</div>` (kept whole), `<!-- next-frame -->`, `<!-- next-column -->`.
+Long stories: add pages with a 2-column body frame using the same `story` until `npm run check` says it fits.
+
+### Theme classes (theme.css)
+
+Frames: `title` (`title big`), `subtitle`, `byline`, `hook`, `stamp`, `label`, `caption`, `masthead`, `tagline`,
+`issue-line`, `coverline`, `age-badge`, `editorial`, `case-box`, `dossier-tag`, `dark-box`, `teaser`, `credits`,
+`big-number`, `flash`, `light`, `center`, `grain`. Pages: `dark` (with `bg: "#0B0B0C"`).
+Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --lantern`. Body font Tiro Bangla;
+display Galada; sans Hind Siliguri. Add new classes to `theme.css` rather than long inline `css`.
+
+## Rules
+
+- Keep `issue.json` valid JSON with unique ids; never remove frames or sections the user didn't ask to remove.
+- Ids: frames `f-…`, pages `p-…`, sections `s-…`; story ids are file names (a-z, 0-9, -).
+- Bangla text: Unicode only, Bangla Academy spelling, Bangla numerals in body text. Never let an image model render Bangla text: titles are always typeset.
+- Images: monochrome house style (see `style-prompt.txt`). Prompts in English work best. Keep the sidecar `.json` (it is the AI-credit record). In non-fiction, AI images must be captioned as reconstructions (পুনর্নির্মিত চিত্র).
+- Image generation costs money: don't generate images unless the user asks.
+- Never read aloud, log or commit `.env`.
+- The studio code is vanilla ES modules (`studio/public/js`): `render.js` (page renderer shared with PDF),
+  `flow.js` (text threading), `canvas.js` (editor interactions), `print.js` (PDF/snapshot view),
+  `studio/server.mjs` (API + file watcher), `studio/lib/gemini.mjs` (Nano Banana).

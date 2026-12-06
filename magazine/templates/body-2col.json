@@ -1,0 +1,19 @@
+{
+  "label": "Body · 2 columns",
+  "description": "Continuation pages for stories",
+  "order": 11,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 212,
+        "columns": 2,
+        "gutter": 6
+      }
+    ]
+  }
+}

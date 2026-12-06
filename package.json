@@ -1,0 +1,28 @@
+{
+  "name": "andhakarnama-studio",
+  "version": "0.1.0",
+  "description": "Layout studio for the অন্ধকারনামা magazine",
+  "scripts": {
+    "studio": "node studio/start.mjs --open",
+    "serve": "node studio/start.mjs",
+    "pdf": "node scripts/export-pdf.mjs",
+    "snap": "node scripts/snapshot.mjs",
+    "check": "node scripts/check.mjs",
+    "gen": "node scripts/nano-banana.mjs",
+    "darkroom": "python scripts/darkroom.py",
+    "lint": "python scripts/bn_lint.py"
+  },
+  "dependencies": {
+    "@fontsource/anek-bangla": "^5.3.0",
+    "@fontsource/atma": "^5.3.0",
+    "@fontsource/galada": "^5.3.0",
+    "@fontsource/hind-siliguri": "^5.3.0",
+    "@fontsource/noto-serif-bengali": "^5.3.0",
+    "@fontsource/special-elite": "^5.3.0",
+    "@fontsource/tiro-bangla": "^5.3.0",
+    "marked": "^15.0.12",
+    "puppeteer-core": "^26.0.0"
+  },
+  "private": true,
+  "type": "module"
+}

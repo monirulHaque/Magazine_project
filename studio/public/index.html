@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অন্ধকারনামা Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B0B0C'/><circle cx='16' cy='17' r='6' fill='%23B8842C'/><circle cx='16' cy='17' r='2.5' fill='%230B0B0C'/></svg>">
+  <link rel="stylesheet" href="/magazine/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/magazine/theme.css" id="theme-css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">অন্ধকারনামা <span>Studio</span></div>
+    <select id="issue-select" title="Issue"></select>
+    <button id="btn-new-issue" title="Create a new issue">+ Issue</button>
+    <div class="sep"></div>
+    <div class="tools">
+      <button data-add="text" title="Text box (inline markdown)">+ Text</button>
+      <button data-add="story" title="Story frame (flowing text from stories/*.md)">+ Story</button>
+      <button data-add="image" title="Image frame">+ Image</button>
+      <button data-add="shape" title="Shape / colour block">+ Shape</button>
+      <button data-add="toc" title="Auto contents list">+ Contents</button>
+    </div>
+    <div class="sep"></div>
+    <button id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+    <button id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+    <div class="spacer"></div>
+    <div class="seg">
+      <button data-view="spreads" title="Two-page spreads">Spreads</button>
+      <button data-view="single" title="Single pages">Single</button>
+    </div>
+    <div class="seg">
+      <button id="zoom-out" title="Zoom out (Ctrl -)">−</button>
+      <button id="zoom-100" title="Actual size"><span id="zoom-label">60%</span></button>
+      <button id="zoom-in" title="Zoom in (Ctrl +)">+</button>
+      <button id="zoom-fit" title="Fit width (Ctrl 0)">Fit</button>
+    </div>
+    <div class="seg">
+      <button data-toggle="guides" title="Margins and column guides">Guides</button>
+      <button data-toggle="bleed" title="Show the 3 mm bleed area">Bleed</button>
+      <button data-toggle="paper" title="Paper shadows and gutter">Paper</button>
+    </div>
+    <button id="btn-reader" title="Flip through the issue like a real magazine">📖 Read</button>
+    <div class="export">
+      <button id="btn-export" class="primary">Export PDF ▾</button>
+      <div id="export-menu" class="menu" hidden>
+        <button data-mode="digital">Digital PDF (trim size, for screens)</button>
+        <button data-mode="print">Print PDF (+3 mm bleed)</button>
+        <button data-mode="marks">Print PDF (bleed + crop marks)</button>
+      </div>
+    </div>
+    <span id="status" class="status"></span>
+  </header>
+
+  <main>
+    <aside id="left">
+      <div class="panel-head">
+        <span>Sections &amp; pages</span>
+        <button id="btn-add-section" title="Add a section (story, case file, comic…)">+ Section</button>
+      </div>
+      <div id="outline"></div>
+      <div class="panel-foot">
+        <button id="btn-add-page" class="primary">+ Page</button>
+      </div>
+      <div id="warnings"></div>
+    </aside>
+
+    <section id="canvas-wrap">
+      <div id="canvas"></div>
+    </section>
+
+    <aside id="right">
+      <nav id="tabs">
+        <button data-tab="props" class="active">Properties</button>
+        <button data-tab="story">Story</button>
+        <button data-tab="images">Images</button>
+      </nav>
+      <div id="tab-props" class="tab"></div>
+      <div id="tab-story" class="tab" hidden></div>
+      <div id="tab-images" class="tab" hidden></div>
+    </aside>
+  </main>
+
+  <div id="reader" hidden>
+    <div id="reader-stage"></div>
+    <button id="reader-prev" class="reader-nav left" title="Previous (←)">‹</button>
+    <button id="reader-next" class="reader-nav right" title="Next (→)">›</button>
+    <div class="reader-bar"><span id="reader-count"></span><button id="reader-close">Close (Esc)</button></div>
+  </div>
+
+  <div id="toasts"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

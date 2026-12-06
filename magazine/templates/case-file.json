@@ -1,0 +1,67 @@
+{
+  "label": "Case file",
+  "description": "Dossier: stamp, title, 2-col text + facts box",
+  "order": 50,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "x": 18,
+        "y": 18,
+        "w": 120,
+        "h": 7,
+        "text": "{{section.label}}",
+        "className": "stamp"
+      },
+      {
+        "type": "text",
+        "x": 118,
+        "y": 18,
+        "w": 48,
+        "h": 6,
+        "text": "FILE NO. 1434/__",
+        "className": "dossier-tag",
+        "style": {
+          "align": "right"
+        }
+      },
+      {
+        "type": "text",
+        "x": 18,
+        "y": 27,
+        "w": 148,
+        "h": 22,
+        "text": "# {{section.title}}",
+        "className": "title"
+      },
+      {
+        "type": "text",
+        "x": 18,
+        "y": 50,
+        "w": 148,
+        "h": 6,
+        "text": "{{section.author}}",
+        "className": "byline"
+      },
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 60,
+        "w": 100,
+        "h": 170,
+        "columns": 2,
+        "gutter": 5
+      },
+      {
+        "type": "text",
+        "x": 122,
+        "y": 60,
+        "w": 44,
+        "h": 110,
+        "text": "### নথিভুক্ত তথ্য\n\n- তথ্য ১\n- তথ্য ২\n\n### কিংবদন্তি\n\n- …\n\n### বর্তমান বিতর্ক\n\n- …",
+        "className": "case-box"
+      }
+    ]
+  }
+}

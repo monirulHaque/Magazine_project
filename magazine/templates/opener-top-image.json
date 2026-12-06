@@ -1,0 +1,58 @@
+{
+  "label": "Opener · image on top",
+  "description": "Image across the top, title, story starts below",
+  "order": 20,
+  "page": {
+    "frames": [
+      {
+        "type": "image",
+        "x": -3,
+        "y": -3,
+        "w": 186,
+        "h": 118,
+        "src": "",
+        "fit": "cover",
+        "filter": {
+          "grayscale": 1
+        }
+      },
+      {
+        "type": "text",
+        "x": 18,
+        "y": 121,
+        "w": 110,
+        "h": 7,
+        "text": "{{section.label}}",
+        "className": "stamp"
+      },
+      {
+        "type": "text",
+        "x": 18,
+        "y": 129,
+        "w": 148,
+        "h": 24,
+        "text": "# {{section.title}}",
+        "className": "title"
+      },
+      {
+        "type": "text",
+        "x": 18,
+        "y": 154,
+        "w": 148,
+        "h": 6,
+        "text": "{{section.author}}",
+        "className": "byline"
+      },
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 164,
+        "w": 148,
+        "h": 66,
+        "columns": 2,
+        "gutter": 6
+      }
+    ]
+  }
+}

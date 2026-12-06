@@ -1,0 +1,17 @@
+{
+  "label": "Editorial",
+  "order": 41,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 212,
+        "text": "## নথিরক্ষকের নোট\n\nএখানে সম্পাদকীয় লিখুন…\n\n— ন.",
+        "className": "editorial"
+      }
+    ]
+  }
+}

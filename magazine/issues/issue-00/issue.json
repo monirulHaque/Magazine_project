@@ -1,0 +1,535 @@
+{
+  "id": "issue-00",
+  "title": "সংখ্যা ০ · নমুনা",
+  "number": 0,
+  "date": "ফাল্গুন ১৪৩৩",
+  "folio": {
+    "offset": 0
+  },
+  "sections": [
+    {
+      "id": "s-cover",
+      "title": "প্রচ্ছদ",
+      "kind": "cover",
+      "toc": false,
+      "pages": [
+        {
+          "id": "p-cover",
+          "template": "cover",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "folio": false,
+          "frames": [
+            {
+              "id": "f-cover-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 256,
+              "src": "assets/placeholders/cover.png",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              },
+              "posY": 60
+            },
+            {
+              "id": "f-cover-fade-top",
+              "type": "shape",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 72,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,.9), rgba(11,11,12,0));"
+            },
+            {
+              "id": "f-cover-fade-bottom",
+              "type": "shape",
+              "x": -3,
+              "y": 150,
+              "w": 186,
+              "h": 103,
+              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), rgba(11,11,12,.93) 55%);"
+            },
+            {
+              "id": "f-masthead",
+              "type": "text",
+              "x": 14,
+              "y": 12,
+              "w": 152,
+              "h": 28,
+              "text": "{{magazine.name}}",
+              "className": "masthead center"
+            },
+            {
+              "id": "f-tagline",
+              "type": "text",
+              "x": 14,
+              "y": 42,
+              "w": 152,
+              "h": 6,
+              "text": "{{magazine.tagline}}",
+              "className": "tagline center"
+            },
+            {
+              "id": "f-issueline",
+              "type": "text",
+              "x": 14,
+              "y": 51,
+              "w": 152,
+              "h": 5,
+              "text": "{{issue.title}} · {{issue.date}}",
+              "className": "issue-line center"
+            },
+            {
+              "id": "f-coverlines",
+              "type": "text",
+              "x": 14,
+              "y": 168,
+              "w": 112,
+              "h": 66,
+              "text": "### শেষ খেয়ার যাত্রী\n\nযে নৌকার যাত্রীদের কেউ মুখ তোলে না\n\n### মগের মুলুক\n\nহার্মাদ জলদস্যুদের **সত্য** ইতিহাস\n\n### লিফট\n\nএক পৃষ্ঠার দুঃস্বপ্ন",
+              "className": "coverline"
+            },
+            {
+              "id": "f-age",
+              "type": "text",
+              "x": 154,
+              "y": 222,
+              "w": 12,
+              "h": 12,
+              "text": "১৬+",
+              "className": "age-badge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-front",
+      "title": "সূচি ও সম্পাদকীয়",
+      "kind": "front",
+      "toc": false,
+      "pages": [
+        {
+          "id": "p-contents",
+          "template": "contents",
+          "frames": [
+            {
+              "id": "f-contents-title",
+              "type": "text",
+              "x": 14,
+              "y": 18,
+              "w": 148,
+              "h": 20,
+              "text": "# সূচিপত্র",
+              "className": "title"
+            },
+            {
+              "id": "f-toc",
+              "type": "toc",
+              "x": 14,
+              "y": 42,
+              "w": 148,
+              "h": 150
+            },
+            {
+              "id": "f-contents-credits",
+              "type": "text",
+              "x": 14,
+              "y": 200,
+              "w": 148,
+              "h": 30,
+              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। চিত্র: AI-সহায়তায় তৈরি (Nano Banana); শিল্প-নির্দেশনা ও সম্পাদনা: সম্পাদকীয় দল।\n\nএই পাতার সব লেখা ও ছবি পরীক্ষামূলক।",
+              "className": "credits"
+            }
+          ]
+        },
+        {
+          "id": "p-editorial",
+          "template": "editorial",
+          "frames": [
+            {
+              "id": "f-editorial",
+              "type": "text",
+              "x": 18,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "text": "## নথিরক্ষকের নোট\n\nএই পত্রিকা হাতে নেওয়ার জন্য ধন্যবাদ। অন্ধকারনামা-র প্রতিটি পাতায় দুই রকম লেখা থাকবে: **গল্প**, যা আপনাকে ভয় দেখাবে, আর **নথি**, যা সেই ভয়কে প্রশ্ন করতে শেখাবে।\n\nএটি নমুনা সংখ্যা। লেআউট, ফন্ট, ছবি, সবই পরীক্ষামূলক। প্রতিটি গল্পের শুরুতে থাকবে একটি সাদা-কালো, আঁচড়কাটা ছবি; প্রতিটি নথির শেষে থাকবে সূত্র।\n\nবাতি নিভিয়ে পড়ুন। তবে শেষ খেয়ায় উঠলে, ভুলেও গুনবেন না।\n\n— ন.",
+              "className": "editorial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-kheya",
+      "title": "শেষ খেয়ার যাত্রী",
+      "kind": "fiction",
+      "label": "গল্প · লোকজ হরর",
+      "author": "নমুনা লেখক",
+      "artist": "AI-সহায়তা",
+      "hook": "শেষ খেয়ার যাত্রীদের কেউ মুখ তোলে না। আর মাঝিকে একটাই নিষেধ মানতে হয়।",
+      "story": "shesh-kheyar-jatri",
+      "pages": [
+        {
+          "id": "p-kheya-art",
+          "template": "full-image",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "folio": false,
+          "frames": [
+            {
+              "id": "f-kheya-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 256,
+              "src": "assets/placeholders/ghat.png",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "p-kheya-open",
+          "template": "opener-text",
+          "frames": [
+            {
+              "id": "f-kheya-stamp",
+              "type": "text",
+              "x": 18,
+              "y": 18,
+              "w": 120,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-kheya-title",
+              "type": "text",
+              "x": 18,
+              "y": 27,
+              "w": 148,
+              "h": 40,
+              "text": "# {{section.title}}",
+              "className": "title big"
+            },
+            {
+              "id": "f-kheya-byline",
+              "type": "text",
+              "x": 18,
+              "y": 70,
+              "w": 148,
+              "h": 6,
+              "text": "{{section.author}} · চিত্র: {{section.artist}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-kheya-hook",
+              "type": "text",
+              "x": 18,
+              "y": 79,
+              "w": 130,
+              "h": 14,
+              "text": "{{section.hook}}",
+              "className": "hook",
+              "style": {
+                "fontSize": 14
+              }
+            },
+            {
+              "id": "f-kheya-s1",
+              "type": "text",
+              "story": "shesh-kheyar-jatri",
+              "x": 18,
+              "y": 98,
+              "w": 148,
+              "h": 132,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-kheya-2",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-kheya-s2",
+              "type": "text",
+              "story": "shesh-kheyar-jatri",
+              "x": 14,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 2,
+              "gutter": 6
+            }
+          ]
+        },
+        {
+          "id": "p-kheya-3",
+          "template": "body-2col",
+          "frames": [
+            {
+              "id": "f-kheya-s3",
+              "type": "text",
+              "story": "shesh-kheyar-jatri",
+              "x": 18,
+              "y": 18,
+              "w": 148,
+              "h": 78,
+              "columns": 2,
+              "gutter": 6
+            },
+            {
+              "id": "f-kheya-end-art",
+              "type": "image",
+              "x": -3,
+              "y": 102,
+              "w": 186,
+              "h": 151,
+              "src": "assets/placeholders/end.png",
+              "fit": "cover",
+              "posY": 35,
+              "filter": {
+                "grayscale": 1
+              }
+            }
+          ],
+          "folio": false
+        }
+      ]
+    },
+    {
+      "id": "s-harmad",
+      "title": "মগের মুলুক: হার্মাদদের সত্য ইতিহাস",
+      "kind": "nonfiction",
+      "label": "নথি · অন্ধকার ইতিহাস",
+      "author": "নমুনা গবেষক",
+      "hook": "যে জলদস্যুদের ভয় থেকে জন্ম নিয়েছিল একটি প্রবাদ",
+      "story": "harmad",
+      "pages": [
+        {
+          "id": "p-harmad",
+          "template": "case-file",
+          "frames": [
+            {
+              "id": "f-harmad-stamp",
+              "type": "text",
+              "x": 14,
+              "y": 18,
+              "w": 100,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-harmad-file",
+              "type": "text",
+              "x": 114,
+              "y": 18,
+              "w": 48,
+              "h": 6,
+              "text": "FILE NO. 1433/00/04",
+              "className": "dossier-tag",
+              "style": {
+                "align": "right"
+              }
+            },
+            {
+              "id": "f-harmad-title",
+              "type": "text",
+              "x": 14,
+              "y": 27,
+              "w": 148,
+              "h": 22,
+              "text": "# {{section.title}}",
+              "className": "title",
+              "style": {
+                "fontSize": 24
+              }
+            },
+            {
+              "id": "f-harmad-byline",
+              "type": "text",
+              "x": 14,
+              "y": 53,
+              "w": 148,
+              "h": 6,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-harmad-s1",
+              "type": "text",
+              "story": "harmad",
+              "x": 14,
+              "y": 62,
+              "w": 100,
+              "h": 168,
+              "columns": 2,
+              "gutter": 5
+            },
+            {
+              "id": "f-harmad-box",
+              "type": "text",
+              "x": 118,
+              "y": 62,
+              "w": 44,
+              "h": 98,
+              "text": "### নথিভুক্ত তথ্য\n\n- ১৬শ–১৭শ শতক\n- ঘাঁটি: চট্টগ্রাম, সন্দ্বীপ\n- ১৬৬৬: শায়েস্তা খানের চট্টগ্রাম জয়\n\n### কিংবদন্তি\n\n- “মগের মুলুক” প্রবাদ\n\n### বর্তমান বিতর্ক\n\n- ক্ষয়ক্ষতির প্রকৃত মাত্রা",
+              "className": "case-box"
+            },
+            {
+              "id": "f-harmad-art",
+              "type": "image",
+              "x": 118,
+              "y": 164,
+              "w": 44,
+              "h": 52,
+              "src": "assets/placeholders/raid.png",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              }
+            },
+            {
+              "id": "f-harmad-cap",
+              "type": "text",
+              "x": 118,
+              "y": 218,
+              "w": 44,
+              "h": 12,
+              "text": "পুনর্নির্মিত চিত্র (AI): নদীপথে হানা।",
+              "className": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-lift",
+      "title": "লিফট",
+      "kind": "fiction",
+      "label": "অণুগল্প",
+      "author": "নমুনা লেখক",
+      "story": "lift",
+      "pages": [
+        {
+          "id": "p-lift",
+          "template": "flash",
+          "frames": [
+            {
+              "id": "f-lift-art",
+              "type": "image",
+              "x": 18,
+              "y": 18,
+              "w": 56,
+              "h": 56,
+              "src": "assets/placeholders/lift.png",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              }
+            },
+            {
+              "id": "f-lift-stamp",
+              "type": "text",
+              "x": 80,
+              "y": 22,
+              "w": 86,
+              "h": 7,
+              "text": "{{section.label}}",
+              "className": "stamp"
+            },
+            {
+              "id": "f-lift-title",
+              "type": "text",
+              "x": 80,
+              "y": 30,
+              "w": 86,
+              "h": 30,
+              "text": "# {{section.title}}",
+              "className": "title"
+            },
+            {
+              "id": "f-lift-byline",
+              "type": "text",
+              "x": 80,
+              "y": 62,
+              "w": 86,
+              "h": 6,
+              "text": "{{section.author}}",
+              "className": "byline"
+            },
+            {
+              "id": "f-lift-s1",
+              "type": "text",
+              "story": "lift",
+              "x": 18,
+              "y": 84,
+              "w": 148,
+              "h": 146,
+              "columns": 1,
+              "gutter": 6,
+              "className": "flash",
+              "style": {
+                "fontSize": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-back",
+      "title": "পেছনের প্রচ্ছদ",
+      "kind": "back",
+      "toc": false,
+      "pages": [
+        {
+          "id": "p-back",
+          "template": "back-cover",
+          "className": "dark",
+          "bg": "#0B0B0C",
+          "folio": false,
+          "frames": [
+            {
+              "id": "f-back-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 256,
+              "src": "assets/placeholders/ghat.png",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              },
+              "style": {
+                "opacity": 0.5
+              }
+            },
+            {
+              "id": "f-back-teaser",
+              "type": "text",
+              "x": 18,
+              "y": 196,
+              "w": 144,
+              "h": 34,
+              "text": "পরের অমাবস্যায় আবার দেখা হবে।\n\nঅন্ধকারনামা · সংখ্যা ০১ · বৈশাখ ১৪৩৪",
+              "className": "teaser center"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

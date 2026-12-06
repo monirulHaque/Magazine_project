@@ -1,0 +1,29 @@
+/* Structural CSS shared by the editor and the print view.
+   Magazine LOOK lives in /magazine/theme.css; keep this file about mechanics. */
+.page {
+  position: relative;
+  box-sizing: border-box;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page-bg { position: absolute; z-index: -1; pointer-events: none; }
+.frame { position: absolute; box-sizing: border-box; }
+.frame-content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.frame-content.flow { column-fill: auto; }
+.frame-content > :first-child { margin-top: 0; }
+.img-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.frame-img { display: block; width: 100%; height: 100%; }
+.img-caption { position: absolute; left: 0; right: 0; bottom: 0; }
+.col-break { break-after: column; height: 0; }
+.flow-break { display: none; }
+.guides, .story-tag, .img-empty { display: none; }
+.folio { position: absolute; z-index: 9000; }
+.fig img { max-width: 100%; }

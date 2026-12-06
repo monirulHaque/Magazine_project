@@ -1,0 +1,31 @@
+{
+  "name": "অন্ধকারনামা",
+  "tagline": "গল্পে আতঙ্ক। অনুসন্ধানে যুক্তি।",
+  "trim": { "w": 180, "h": 250 },
+  "bleed": 3,
+  "margins": { "top": 18, "bottom": 20, "inside": 18, "outside": 14 },
+  "columns": { "count": 6, "gutter": 4 },
+  "folio": { "show": true, "showSection": true },
+  "fonts": ["Tiro Bangla", "Noto Serif Bengali", "Hind Siliguri", "Anek Bangla", "Galada", "Atma", "Special Elite"],
+  "fontStacks": [
+    { "label": "Body serif · Tiro Bangla", "css": "\"Tiro Bangla\", \"Noto Serif Bengali\", serif" },
+    { "label": "Serif bold-capable · Noto Serif Bengali", "css": "\"Noto Serif Bengali\", serif" },
+    { "label": "Sans · Hind Siliguri", "css": "\"Hind Siliguri\", sans-serif" },
+    { "label": "Sans condensed · Anek Bangla", "css": "\"Anek Bangla\", sans-serif" },
+    { "label": "Display · Galada", "css": "\"Galada\", serif" },
+    { "label": "Hand · Atma", "css": "\"Atma\", sans-serif" },
+    { "label": "Typewriter (Latin) · Special Elite", "css": "\"Special Elite\", \"Hind Siliguri\", monospace" }
+  ],
+  "image": {
+    "defaultModel": "gemini-nano-banana-2.1",
+    "defaultSize": "2K",
+    "sizes": ["1K", "2K", "4K"],
+    "models": [
+      { "id": "gemini-nano-banana-2.1", "label": "Nano Banana 2.1 (recommended)" },
+      { "id": "gemini-3-pro-image", "label": "Nano Banana Pro (premium)" },
+      { "id": "gemini-3.1-flash-image", "label": "Nano Banana 2" },
+      { "id": "gemini-3.1-flash-lite-image", "label": "Nano Banana 2 Lite (cheap drafts)" },
+      { "id": "gemini-2.5-flash-image", "label": "Nano Banana (legacy)" }
+    ]
+  }
+}

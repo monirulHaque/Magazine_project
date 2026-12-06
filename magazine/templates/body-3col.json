@@ -1,0 +1,19 @@
+{
+  "label": "Body · 3 columns",
+  "description": "Non-fiction, dense text",
+  "order": 12,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 212,
+        "columns": 3,
+        "gutter": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "label": "Full-page image",
+  "description": "Full bleed, no page number",
+  "order": 30,
+  "mirror": false,
+  "page": {
+    "className": "dark",
+    "bg": "#0B0B0C",
+    "folio": false,
+    "frames": [
+      {
+        "type": "image",
+        "x": -3,
+        "y": -3,
+        "w": 186,
+        "h": 256,
+        "src": "",
+        "fit": "cover",
+        "filter": {
+          "grayscale": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>Print · অন্ধকারনামা</title>
+  <link rel="stylesheet" href="/magazine/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/magazine/theme.css" id="theme-css">
+  <style id="page-size"></style>
+  <style>
+    html, body { margin: 0; padding: 0; background: #fff; }
+    body.screen { background: #333; padding: 10mm; }
+    .sheet { position: relative; overflow: hidden; break-after: page; page-break-after: always; }
+    .sheet:last-child { break-after: auto; page-break-after: auto; }
+    body.screen .sheet { margin: 0 auto 10mm; box-shadow: 0 2px 12px rgba(0,0,0,.5); }
+    .sheet > .page { position: absolute; }
+    .sheet.with-bleed > .page { overflow: visible; }
+    body.for-press .page { background: #fff; }
+    .crop { position: absolute; background: #000; }
+    .slug-info { position: absolute; font: 6pt/1 "Hind Siliguri", sans-serif; color: #000; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="sheets"></div>
+  <script type="module" src="/js/print.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "story",
+    "label": "Story · image opener + 2-column pages",
+    "templates": [
+      "opener-top-image",
+      "body-2col"
+    ],
+    "story": true,
+    "kind": "fiction"
+  },
+  {
+    "id": "feature",
+    "label": "Feature story · full image + title page + body",
+    "templates": [
+      "full-image",
+      "opener-text",
+      "body-2col"
+    ],
+    "story": true,
+    "kind": "fiction"
+  },
+  {
+    "id": "dark-opener",
+    "label": "Story · dark full-page opener + body",
+    "templates": [
+      "opener-full",
+      "body-2col"
+    ],
+    "story": true,
+    "kind": "fiction"
+  },
+  {
+    "id": "case-file",
+    "label": "Case file / non-fiction",
+    "templates": [
+      "case-file",
+      "body-3col"
+    ],
+    "story": true,
+    "kind": "nonfiction"
+  },
+  {
+    "id": "flash",
+    "label": "Flash fiction · 1 page",
+    "templates": [
+      "flash"
+    ],
+    "story": true,
+    "kind": "fiction"
+  },
+  {
+    "id": "comic",
+    "label": "Comic · 2 pages of panels",
+    "templates": [
+      "comic-6",
+      "comic-6"
+    ],
+    "story": false,
+    "kind": "comic"
+  },
+  {
+    "id": "contents",
+    "label": "Contents page",
+    "templates": [
+      "contents"
+    ],
+    "story": false,
+    "kind": "front",
+    "toc": false
+  },
+  {
+    "id": "editorial",
+    "label": "Editorial",
+    "templates": [
+      "editorial"
+    ],
+    "story": false,
+    "kind": "front",
+    "toc": false
+  },
+  {
+    "id": "blank",
+    "label": "Blank section",
+    "templates": [
+      "blank"
+    ],
+    "story": false,
+    "kind": "other"
+  }
+]

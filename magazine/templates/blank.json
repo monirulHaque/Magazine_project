@@ -1,0 +1,8 @@
+{
+  "label": "Blank",
+  "description": "Empty page",
+  "order": 1,
+  "page": {
+    "frames": []
+  }
+}

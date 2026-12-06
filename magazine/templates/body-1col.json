@@ -1,0 +1,18 @@
+{
+  "label": "Body · 1 column",
+  "order": 10,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 212,
+        "columns": 1,
+        "gutter": 6
+      }
+    ]
+  }
+}

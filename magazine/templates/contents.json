@@ -1,0 +1,25 @@
+{
+  "label": "Contents",
+  "description": "Auto-updating table of contents",
+  "order": 40,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 20,
+        "text": "# সূচিপত্র",
+        "className": "title"
+      },
+      {
+        "type": "toc",
+        "x": 18,
+        "y": 42,
+        "w": 148,
+        "h": 188
+      }
+    ]
+  }
+}
