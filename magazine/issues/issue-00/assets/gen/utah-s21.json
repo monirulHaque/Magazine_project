@@ -1,0 +1,14 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "A vast empty desert plain in Utah at dusk in the 1840s, a lone covered wagon with a torn canvas top, two small dark silhouettes standing close together beside it, distant flat-topped mesas, an enormous empty sky with a low sun behind dust and haze, long shadows across the cracked ground. Loneliness and old grief.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 21,
+  "size": [
+    2016,
+    1152
+  ],
+  "used_in": "stories/rokter-okkhore-aka.md",
+  "created": "2026-12-06T23:32:04.575164+00:00"
+}

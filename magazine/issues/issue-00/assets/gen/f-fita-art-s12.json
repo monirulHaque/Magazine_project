@@ -1,0 +1,15 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "A dark Victorian bedroom at three in the morning: patterned wallpaper, a narrow bed screwed to the floorboards, a bell-pull rope hanging beside a small square ventilator high on the wall. A thin speckled snake slides down the rope toward the pillow. The only light is a single match flame just out of frame, throwing an enormous shadow of a tall man raising a cane across the wallpaper.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 12,
+  "steps": 8,
+  "size": [
+    2016,
+    1152
+  ],
+  "frame": "f-fita-art",
+  "created": "2026-12-06T23:27:22.974575+00:00"
+}

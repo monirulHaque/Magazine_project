@@ -1,6 +1,6 @@
 {
   "label": "Body · 3 columns",
-  "description": "Non-fiction, dense text",
+  "description": "Standard body page: dense 3-column justified text",
   "order": 12,
   "page": {
     "frames": [
@@ -12,7 +12,7 @@
         "w": 148,
         "h": 212,
         "columns": 3,
-        "gutter": 5
+        "gutter": 4.5
       }
     ]
   }

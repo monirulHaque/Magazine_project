@@ -1,0 +1,15 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "A riverside village in old Bengal burning at night, seen from across the water: thatched huts in flames, smoke rolling low over the river, the dark hulls and ragged sails of raiding galleys pulled up on the mud bank. Only tiny black shadow figures against the fire. Coarse, old woodcut-like texture.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 12,
+  "steps": 8,
+  "size": [
+    1344,
+    1728
+  ],
+  "frame": "f-harmad-art",
+  "created": "2026-12-06T23:23:12.014449+00:00"
+}

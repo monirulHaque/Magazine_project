@@ -187,6 +187,9 @@ main { display: grid; grid-template-columns: 250px 1fr 350px; height: calc(100% 
 .missing-story { color: #d02a2a; font: 10pt sans-serif; }
 
 /* ---- dialogs, toasts, reader ---- */
+#reader { position: fixed; inset: 0; z-index: 50; background: #2b2b2f; }
+#reader[hidden] { display: none; }
+#reader iframe { width: 100%; height: 100%; border: 0; display: block; }
 .dlg { background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-line); border-radius: 10px; padding: 16px; max-width: 760px; box-shadow: 0 20px 60px rgba(0,0,0,.7); }
 .dlg::backdrop { background: rgba(0,0,0,.6); }
 .dlg h3 { margin: 0 0 10px; font-weight: 600; }
@@ -201,18 +204,3 @@ main { display: grid; grid-template-columns: 250px 1fr 350px; height: calc(100% 
 .toast { background: #222227; border: 1px solid #3a3a40; padding: 8px 14px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.5); max-width: 640px; }
 .toast.error { border-color: #7a2a2a; color: #ffc2c2; }
 .fatal { background: #5a1a1a; padding: 12px; }
-#reader { position: fixed; inset: 0; background: #070708; z-index: 50; display: flex; align-items: center; justify-content: center; }
-#reader[hidden] { display: none; }
-#reader-stage { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.reader-spread { display: flex; transform-origin: center; flex: none; box-shadow: 0 20px 80px rgba(0,0,0,.8); }
-.reader-spread .page { flex: none; }
-.reader-spread .page-left::after, .reader-spread .page-right::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14mm; pointer-events: none; z-index: 9500; }
-.reader-spread .page-left::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.25), transparent); }
-.reader-spread .page-right::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.28), transparent); }
-.reader-spread .guides, .reader-spread .story-tag, .reader-spread .img-empty { display: none !important; }
-.reader-spread .frame { outline: none !important; }
-.reader-spread .frame.overflow::after { display: none; }
-.reader-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 40px; background: transparent; border: 0; color: #777; padding: 20px; }
-.reader-nav.left { left: 10px; }
-.reader-nav.right { right: 10px; }
-.reader-bar { position: absolute; bottom: 12px; display: flex; gap: 12px; align-items: center; color: var(--ui-dim); }

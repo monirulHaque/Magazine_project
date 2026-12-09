@@ -149,12 +149,20 @@ export function renderPage(entry, ctx) {
   const frames = page.frames || [];
   frames.forEach((f, i) => el.append(renderFrame(f, i, { ...ctx, pctx })));
 
-  // folio (page number + optional section name)
+  // folio (page number + magazine name or section name)
   const n = folioNumber(issue, index);
   if (mag.folio?.show !== false && page.folio !== false && n >= 1) {
     const fol = h(`div.folio.folio-${side}`, {}, h("span.folio-num", {}, bn(n)));
-    if (mag.folio?.showSection !== false && section.title && section.kind !== "cover") fol.append(h("span.folio-sec", {}, section.runningTitle || section.title));
+    if (mag.folio?.label === "magazine") fol.append(h("span.folio-sec", {}, mag.name));
+    else if (mag.folio?.showSection !== false && section.title && section.kind !== "cover") fol.append(h("span.folio-sec", {}, section.runningTitle || section.title));
     el.append(fol);
+  }
+
+  // vertical section label on the outer edge (like a bookmark tab), on story / non-fiction pages
+  const edge = page.edgeLabel ?? section.edgeLabel ?? section.label;
+  const edgeKinds = mag.edgeLabel?.kinds || ["fiction", "nonfiction", "comic", "community"];
+  if (mag.edgeLabel?.show !== false && page.edgeLabel !== false && edge && edgeKinds.includes(section.kind)) {
+    el.append(h(`div.edge-label.edge-${side}`, { style: { top: `${num(mag.edgeLabel?.top, 26)}mm` } }, h("span", {}, edge)));
   }
 
   if (mode === "edit") {

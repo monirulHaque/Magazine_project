@@ -1,5 +1,16 @@
 [
   {
+    "id": "story-fade",
+    "label": "Story · art fading into paper + 3-column pages (house style)",
+    "templates": [
+      "opener-fade",
+      "body-3col",
+      "body-3col-art"
+    ],
+    "story": true,
+    "kind": "fiction"
+  },
+  {
     "id": "story",
     "label": "Story · image opener + 2-column pages",
     "templates": [

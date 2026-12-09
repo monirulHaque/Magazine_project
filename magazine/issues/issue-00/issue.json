@@ -27,12 +27,14 @@
               "y": -3,
               "w": 186,
               "h": 256,
-              "src": "assets/placeholders/cover.png",
+              "src": "assets/gen/f-cover-art-s12.jpg",
               "fit": "cover",
               "filter": {
                 "grayscale": 1
               },
-              "posY": 60
+              "posY": 50,
+              "prompt": "A vast black mangrove river at night seen from low on the water, walls of twisted mangrove roots on both banks clawing out of the water, thick fog rolling between them. In the middle distance a half-sunken wooden country boat; on it only a row of dark hunched shadow shapes. Just under the water's surface beside the boat, an old hurricane lantern still glows, its light smeared by ripples. The top third of the frame is empty dark fog.",
+              "posX": 50
             },
             {
               "id": "f-cover-fade-top",
@@ -53,50 +55,56 @@
               "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), rgba(11,11,12,.93) 55%);"
             },
             {
-              "id": "f-masthead",
-              "type": "text",
-              "x": 14,
-              "y": 12,
-              "w": 152,
-              "h": 28,
-              "text": "{{magazine.name}}",
-              "className": "masthead center"
-            },
-            {
               "id": "f-tagline",
               "type": "text",
-              "x": 14,
-              "y": 42,
-              "w": 152,
-              "h": 6,
+              "x": 10,
+              "y": 6,
+              "w": 100,
+              "h": 5,
               "text": "{{magazine.tagline}}",
-              "className": "tagline center"
+              "className": "tagline"
             },
             {
               "id": "f-issueline",
               "type": "text",
-              "x": 14,
-              "y": 51,
-              "w": 152,
+              "x": 80,
+              "y": 6,
+              "w": 90,
               "h": 5,
-              "text": "{{issue.title}} · {{issue.date}}",
-              "className": "issue-line center"
+              "text": "**{{issue.title}}** · {{issue.date}}",
+              "className": "issue-line",
+              "style": {
+                "align": "right"
+              }
+            },
+            {
+              "id": "f-masthead",
+              "type": "text",
+              "x": 2,
+              "y": 9,
+              "w": 176,
+              "h": 52,
+              "text": "{{magazine.name}}",
+              "className": "masthead center"
             },
             {
               "id": "f-coverlines",
               "type": "text",
-              "x": 14,
-              "y": 168,
-              "w": 112,
-              "h": 66,
-              "text": "### শেষ খেয়ার যাত্রী\n\nযে নৌকার যাত্রীদের কেউ মুখ তোলে না\n\n### মগের মুলুক\n\nহার্মাদ জলদস্যুদের **সত্য** ইতিহাস\n\n### লিফট\n\nএক পৃষ্ঠার দুঃস্বপ্ন",
-              "className": "coverline"
+              "x": 78,
+              "y": 132,
+              "w": 92,
+              "h": 104,
+              "text": "### মগের মুলুক\n\nহার্মাদ জলদস্যুদের *সত্য* ইতিহাস\n\n### লিফট\n\nএক পৃষ্ঠার দুঃস্বপ্ন\n\n### ক্লাসিক: *পো · ডয়েল · ওয়েলস*\n\nকালো বিড়াল · চিত্রবিচিত্র ফিতে · অন্ধদের দেশ\n\n## শেষ খেয়ার যাত্রী\n\nযে নৌকার যাত্রীদের কেউ মুখ তোলে না",
+              "className": "coverline",
+              "style": {
+                "vAlign": "bottom"
+              }
             },
             {
               "id": "f-age",
               "type": "text",
-              "x": 154,
-              "y": 222,
+              "x": 12,
+              "y": 224,
               "w": 12,
               "h": 12,
               "text": "১৬+",
@@ -120,28 +128,28 @@
               "id": "f-contents-title",
               "type": "text",
               "x": 14,
-              "y": 18,
+              "y": 14,
               "w": 148,
-              "h": 20,
+              "h": 18,
               "text": "# সূচিপত্র",
-              "className": "title"
+              "className": "headline small"
             },
             {
               "id": "f-toc",
               "type": "toc",
               "x": 14,
-              "y": 40,
+              "y": 36,
               "w": 148,
-              "h": 178
+              "h": 182
             },
             {
               "id": "f-contents-credits",
               "type": "text",
               "x": 14,
-              "y": 220,
+              "y": 221,
               "w": 148,
-              "h": 10,
-              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। চিত্র: রহস্যলোক-এর প্যানেল (অন্তর্বর্তী) ও Nano Banana-র জন্য প্রস্তুত আর্ট ব্রিফ।",
+              "h": 9,
+              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। সব ছবি স্থানীয় AI মডেলে (Z-Image) তৈরি; চরিত্রের মুখ ইচ্ছে করে দেখানো হয়নি।",
               "className": "credits"
             }
           ]
@@ -151,13 +159,40 @@
           "template": "editorial",
           "frames": [
             {
-              "id": "f-editorial",
+              "id": "f-ed-credits",
               "type": "text",
               "x": 18,
               "y": 18,
-              "w": 148,
+              "w": 44,
               "h": 212,
-              "text": "## নথিরক্ষকের নোট\n\nএই পত্রিকা হাতে নেওয়ার জন্য ধন্যবাদ। অন্ধকারনামা-র প্রতিটি পাতায় দুই রকম লেখা থাকবে: **গল্প**, যা আপনাকে ভয় দেখাবে, আর **নথি**, যা সেই ভয়কে প্রশ্ন করতে শেখাবে।\n\nএটি নমুনা সংখ্যা। লেআউট, ফন্ট, ছবি, সবই পরীক্ষামূলক। প্রতিটি গল্পের শুরুতে থাকবে একটি সাদা-কালো, আঁচড়কাটা ছবি; প্রতিটি নথির শেষে থাকবে সূত্র।\n\nবাতি নিভিয়ে পড়ুন। তবে শেষ খেয়ায় উঠলে, ভুলেও গুনবেন না।\n\n— ন.",
+              "text": "#### সম্পাদনা\n\nঅন্ধকারনামা ডেস্ক\n\n#### অনুবাদ\n\nরহস্যলোক ডেস্ক\n\n#### অলংকরণ\n\nAI-সহায়তা (স্থানীয় মডেল)\n\n#### নকশা ও অঙ্গসজ্জা\n\nঅন্ধকারনামা স্টুডিও\n\n---\n\n<small>নমুনা সংখ্যা · {{issue.date}}। এই সংখ্যার সব ছবি কৃত্রিম বুদ্ধিমত্তার সহায়তায় তৈরি।</small>",
+              "className": "credits-box"
+            },
+            {
+              "id": "f-ed-art",
+              "type": "image",
+              "x": 67,
+              "y": 18,
+              "w": 99,
+              "h": 112,
+              "src": "assets/gen/f-back-art-s12.jpg",
+              "fit": "cover",
+              "posX": 50,
+              "posY": 60,
+              "filter": {
+                "grayscale": 1
+              },
+              "className": "inked fade-b",
+              "prompt": "A vast still black river at night seen from the bank, utterly calm; in the far distance one tiny boat with a single lantern, its reflection a long trembling line on the water; mist lying low; a thin crescent moon behind torn cloud. No people."
+            },
+            {
+              "id": "f-editorial",
+              "type": "text",
+              "x": 67,
+              "y": 124,
+              "w": 99,
+              "h": 106,
+              "text": "## নথিরক্ষকের নোট\n\nএই পত্রিকা হাতে নেওয়ার জন্য ধন্যবাদ। অন্ধকারনামা-র প্রতিটি পাতায় দুই রকম লেখা থাকবে: **গল্প**, যা আপনাকে ভয় দেখাবে, আর **নথি**, যা সেই ভয়কে প্রশ্ন করতে শেখাবে।\n\nএটি নমুনা সংখ্যা। লেআউট, ফন্ট, ছবি, সবই পরীক্ষামূলক। প্রতিটি গল্পের শুরুতে থাকবে একটি সাদা-কালো, আঁচড়কাটা ছবি; প্রতিটি নথির শেষে থাকবে সূত্র।\n\n> বাতি নিভিয়ে পড়ুন। তবে শেষ খেয়ায় উঠলে, ভুলেও গুনবেন না।\n\n— ন.",
               "className": "editorial"
             }
           ]
@@ -176,9 +211,7 @@
       "pages": [
         {
           "id": "p-kheya-art",
-          "template": "full-image",
-          "className": "dark",
-          "bg": "#0B0B0C",
+          "template": "opener-fade",
           "folio": false,
           "frames": [
             {
@@ -187,123 +220,120 @@
               "x": -3,
               "y": -3,
               "w": 186,
-              "h": 256,
-              "src": "assets/placeholders/ghat.png",
+              "h": 150,
+              "src": "assets/gen/f-kheya-art-s12.jpg",
               "fit": "cover",
               "filter": {
                 "grayscale": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "p-kheya-open",
-          "template": "opener-text",
-          "frames": [
+              },
+              "prompt": "A crumbling brick river ghat at midnight, seen from the water: wet broken steps sinking into black water, the giant roots of a banyan tree splitting the old brickwork, a small wooden boat tied at the bottom with a cracked hurricane lantern hanging from its prow. The lantern throws a row of long thin human shadows up the steps, but the people casting them are out of frame. Heavy fog, dripping moss, reflections on the wet stone.",
+              "posX": 50,
+              "posY": 40,
+              "className": "inked fade-b"
+            },
             {
-              "id": "f-kheya-stamp",
+              "id": "f-kheya-art-credit",
               "type": "text",
-              "x": 18,
-              "y": 18,
-              "w": 120,
-              "h": 7,
+              "x": 14,
+              "y": 130,
+              "w": 32,
+              "h": 9,
+              "text": "অলংকরণ **{{section.artist}}**",
+              "className": "art-credit"
+            },
+            {
+              "id": "f-kheya-art-tab",
+              "type": "text",
+              "x": 14,
+              "y": 142,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
-              "id": "f-kheya-title",
+              "id": "f-kheya-art-title",
               "type": "text",
-              "x": 18,
-              "y": 27,
+              "x": 14,
+              "y": 151,
               "w": 148,
-              "h": 40,
+              "h": 17,
               "text": "# {{section.title}}",
-              "className": "title big"
+              "className": "headline"
             },
             {
-              "id": "f-kheya-byline",
+              "id": "f-kheya-art-author",
               "type": "text",
-              "x": 18,
-              "y": 70,
+              "x": 14,
+              "y": 169,
               "w": 148,
-              "h": 6,
-              "text": "{{section.author}} · চিত্র: {{section.artist}}",
-              "className": "byline"
-            },
-            {
-              "id": "f-kheya-hook",
-              "type": "text",
-              "x": 18,
-              "y": 79,
-              "w": 130,
-              "h": 14,
-              "text": "{{section.hook}}",
-              "className": "hook",
-              "style": {
-                "fontSize": 14
-              }
+              "h": 10,
+              "text": "{{section.author}}",
+              "className": "author-line"
             },
             {
               "id": "f-kheya-s1",
               "type": "text",
               "story": "shesh-kheyar-jatri",
-              "x": 18,
-              "y": 98,
+              "x": 14,
+              "y": 181,
               "w": 148,
-              "h": 132,
-              "columns": 2,
-              "gutter": 6
+              "h": 49,
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
-          "id": "p-kheya-2",
-          "template": "body-2col",
+          "id": "p-kheya-open",
+          "template": "body-3col",
           "frames": [
             {
               "id": "f-kheya-s2",
               "type": "text",
               "story": "shesh-kheyar-jatri",
-              "x": 14,
+              "x": 18,
               "y": 18,
               "w": 148,
               "h": 212,
-              "columns": 2,
-              "gutter": 6
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
-          "id": "p-kheya-3",
-          "template": "body-2col",
+          "id": "p-kheya-2",
+          "template": "body-3col-art",
           "frames": [
             {
               "id": "f-kheya-s3",
               "type": "text",
               "story": "shesh-kheyar-jatri",
-              "x": 18,
+              "x": 14,
               "y": 18,
               "w": 148,
-              "h": 78,
-              "columns": 2,
-              "gutter": 6
+              "h": 60,
+              "columns": 3,
+              "gutter": 4.5
             },
             {
               "id": "f-kheya-end-art",
               "type": "image",
               "x": -3,
-              "y": 102,
+              "y": 70,
               "w": 186,
-              "h": 151,
-              "src": "assets/placeholders/end.png",
+              "h": 183,
+              "src": "assets/gen/f-kheya-end-art-s11.jpg",
               "fit": "cover",
-              "posY": 35,
+              "posY": 50,
               "filter": {
                 "grayscale": 1
-              }
+              },
+              "prompt": "A wide empty black river at dawn under heavy fog. A small wooden boat drifts alone; on its wet planks a trail of bare footprints leads to the edge and into the water. The lantern on the prow is dead, its glass shattered. Far away on the other bank, one dim light. Desolate, silent.",
+              "posX": 50,
+              "className": "inked fade-t"
             }
-          ],
-          "folio": false
+          ]
         }
       ]
     },
@@ -321,21 +351,48 @@
           "template": "case-file",
           "frames": [
             {
+              "id": "f-harmad-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 96,
+              "src": "assets/gen/f-harmad-art-s12.jpg",
+              "fit": "cover",
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "A riverside village in old Bengal burning at night, seen from across the water: thatched huts in flames, smoke rolling low over the river, the dark hulls and ragged sails of raiding galleys pulled up on the mud bank. Only tiny black shadow figures against the fire. Coarse, old woodcut-like texture.",
+              "posX": 50,
+              "posY": 45,
+              "className": "inked fade-b"
+            },
+            {
+              "id": "f-harmad-cap",
+              "type": "text",
+              "x": 18,
+              "y": 84,
+              "w": 148,
+              "h": 5,
+              "text": "পুনর্নির্মিত চিত্র (AI): নদীপথে হানা।",
+              "className": "caption"
+            },
+            {
               "id": "f-harmad-stamp",
               "type": "text",
-              "x": 14,
-              "y": 18,
-              "w": 100,
-              "h": 7,
+              "x": 18,
+              "y": 91,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-harmad-file",
               "type": "text",
-              "x": 114,
-              "y": 18,
-              "w": 48,
+              "x": 18,
+              "y": 92,
+              "w": 148,
               "h": 6,
               "text": "FILE NO. 1433/00/04",
               "className": "dossier-tag",
@@ -346,69 +403,43 @@
             {
               "id": "f-harmad-title",
               "type": "text",
-              "x": 14,
-              "y": 27,
+              "x": 18,
+              "y": 100,
               "w": 148,
-              "h": 22,
+              "h": 13,
               "text": "# {{section.title}}",
-              "className": "title",
-              "style": {
-                "fontSize": 24
-              }
+              "className": "headline small"
             },
             {
               "id": "f-harmad-byline",
               "type": "text",
-              "x": 14,
-              "y": 53,
+              "x": 18,
+              "y": 114,
               "w": 148,
-              "h": 6,
+              "h": 7,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line"
             },
             {
               "id": "f-harmad-s1",
               "type": "text",
               "story": "harmad",
-              "x": 14,
-              "y": 62,
+              "x": 18,
+              "y": 124,
               "w": 100,
-              "h": 168,
+              "h": 106,
               "columns": 2,
-              "gutter": 5
+              "gutter": 4.5
             },
             {
               "id": "f-harmad-box",
               "type": "text",
-              "x": 118,
-              "y": 62,
+              "x": 122,
+              "y": 124,
               "w": 44,
-              "h": 98,
+              "h": 106,
               "text": "### নথিভুক্ত তথ্য\n\n- ১৬শ–১৭শ শতক\n- ঘাঁটি: চট্টগ্রাম, সন্দ্বীপ\n- ১৬৬৬: শায়েস্তা খানের চট্টগ্রাম জয়\n\n### কিংবদন্তি\n\n- “মগের মুলুক” প্রবাদ\n\n### বর্তমান বিতর্ক\n\n- ক্ষয়ক্ষতির প্রকৃত মাত্রা",
               "className": "case-box"
-            },
-            {
-              "id": "f-harmad-art",
-              "type": "image",
-              "x": 118,
-              "y": 164,
-              "w": 44,
-              "h": 52,
-              "src": "assets/placeholders/raid.png",
-              "fit": "cover",
-              "filter": {
-                "grayscale": 1
-              }
-            },
-            {
-              "id": "f-harmad-cap",
-              "type": "text",
-              "x": 118,
-              "y": 218,
-              "w": 44,
-              "h": 12,
-              "text": "পুনর্নির্মিত চিত্র (AI): নদীপথে হানা।",
-              "className": "caption"
             }
           ]
         }
@@ -429,59 +460,64 @@
             {
               "id": "f-lift-art",
               "type": "image",
-              "x": 18,
-              "y": 18,
-              "w": 56,
-              "h": 56,
-              "src": "assets/placeholders/lift.png",
+              "x": -3,
+              "y": -3,
+              "w": 186,
+              "h": 92,
+              "src": "assets/gen/f-lift-art-s12.jpg",
               "fit": "cover",
               "filter": {
                 "grayscale": 1
-              }
+              },
+              "prompt": "The inside of a cramped old elevator at night, seen from a high corner like a security camera: scratched steel walls, a buzzing fluorescent tube, a floor-number panel glowing. On the back wall's mirror a very tall, thin black shadow stands where no one is standing in the car. Claustrophobic.",
+              "posX": 50,
+              "posY": 40,
+              "className": "inked fade-b"
             },
             {
               "id": "f-lift-stamp",
               "type": "text",
-              "x": 80,
-              "y": 22,
-              "w": 86,
-              "h": 7,
+              "x": 14,
+              "y": 85,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-lift-title",
               "type": "text",
-              "x": 80,
-              "y": 30,
-              "w": 86,
-              "h": 30,
+              "x": 14,
+              "y": 94,
+              "w": 148,
+              "h": 22,
               "text": "# {{section.title}}",
-              "className": "title"
+              "className": "headline big"
             },
             {
               "id": "f-lift-byline",
               "type": "text",
-              "x": 80,
-              "y": 62,
-              "w": 86,
-              "h": 6,
+              "x": 14,
+              "y": 117,
+              "w": 148,
+              "h": 7,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line"
             },
             {
               "id": "f-lift-s1",
               "type": "text",
               "story": "lift",
-              "x": 18,
-              "y": 84,
+              "x": 14,
+              "y": 127,
               "w": 148,
-              "h": 146,
-              "columns": 1,
+              "h": 103,
+              "columns": 2,
               "gutter": 6,
               "className": "flash",
               "style": {
-                "fontSize": 11
+                "fontSize": 10.4,
+                "lineHeight": 1.62
               }
             }
           ]
@@ -508,14 +544,14 @@
               "y": -3,
               "w": 186,
               "h": 256,
-              "src": "assets/rohossholok/classics.png",
+              "src": "assets/gen/f-classics-art-s12.jpg",
               "fit": "cover",
-              "posX": 40,
-              "posY": 35,
+              "posX": 50,
+              "posY": 50,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "A gaunt black cat with one blind eye sitting on a crumbling Victorian brick wall under a huge full moon, a thin speckled snake sliding along the top of the wall below it, foggy London rooftops and chimneys behind, distant snowy mountains faint on the horizon. Vertical full-page composition with a large calm dark area at the bottom for a title."
+              "prompt": "A crumbling, soot-black Victorian brick wall at night under an enormous full moon. On top of the wall sits the small silhouette of a scrawny black cat with one faintly glowing eye; a thin speckled snake slides along the wall below it. Behind, a jagged skyline of London chimney pots and a church spire half-drowned in fog. The lower half of the frame is dark wet brickwork and fog."
             },
             {
               "id": "f-classics-fade",
@@ -529,27 +565,27 @@
             {
               "id": "f-classics-stamp",
               "type": "text",
-              "x": 14,
-              "y": 178,
-              "w": 80,
-              "h": 7,
-              "text": "খণ্ড ২",
-              "className": "stamp"
+              "x": 18,
+              "y": 176,
+              "w": 60,
+              "h": 8,
+              "text": "খণ্ড **২**",
+              "className": "label-tab"
             },
             {
               "id": "f-classics-title",
               "type": "text",
-              "x": 14,
-              "y": 187,
+              "x": 18,
+              "y": 186,
               "w": 148,
               "h": 22,
               "text": "# ক্লাসিক বিশ্বসাহিত্য",
-              "className": "title big"
+              "className": "headline big"
             },
             {
               "id": "f-classics-hook",
               "type": "text",
-              "x": 14,
+              "x": 18,
               "y": 211,
               "w": 140,
               "h": 16,
@@ -572,9 +608,7 @@
       "pages": [
         {
           "id": "p-kalo-open",
-          "template": "opener-top-image",
-          "className": "dark",
-          "bg": "#0B0B0C",
+          "template": "opener-fade",
           "frames": [
             {
               "id": "f-kalo-art",
@@ -582,115 +616,121 @@
               "x": -3,
               "y": -3,
               "w": 186,
-              "h": 118,
-              "src": "assets/rohossholok/black-cat.png",
+              "h": 128,
+              "src": "assets/gen/f-kalo-art-s8.jpg",
               "fit": "cover",
               "posY": 45,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "A Victorian 1840s brick cellar at night: policemen's lanterns from the stairs throw hard light onto a freshly broken brick wall; bricks and plaster scattered on the floor; perched inside the dark hollow of the wall sits a large one-eyed black cat, mouth open in a hiss, its single eye gleaming, a faint pale gallows-shaped patch on its chest; below it only the pale outline of a woman's shoulder and hair in shadow, nothing gory. Wide composition, low viewpoint."
+              "prompt": "A low Victorian brick cellar lit by a single lantern from the stairs. A freshly plastered wall has been smashed open; bricks and plaster lie on the earth floor. In the black hollow inside the wall a one-eyed black cat crouches, hissing, only its eye catching the light. Long dark hair hangs in the darkness below it. Across the walls fall the huge distorted shadows of policemen standing on the stairs, out of frame.",
+              "posX": 50,
+              "className": "inked fade-b"
             },
             {
-              "id": "f-kalo-fade",
-              "type": "shape",
-              "x": -3,
-              "y": 78,
-              "w": 186,
-              "h": 40,
-              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
-            },
-            {
-              "id": "f-kalo-stamp",
+              "id": "f-kalo-credit",
               "type": "text",
-              "x": 18,
+              "x": 14,
+              "y": 108,
+              "w": 32,
+              "h": 9,
+              "text": "অলংকরণ **{{section.artist}}**",
+              "className": "art-credit"
+            },
+            {
+              "id": "f-kalo-tab",
+              "type": "text",
+              "x": 14,
               "y": 120,
-              "w": 120,
-              "h": 7,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-kalo-title",
               "type": "text",
-              "x": 18,
-              "y": 128,
+              "x": 14,
+              "y": 129,
               "w": 148,
-              "h": 18,
+              "h": 17,
               "text": "# {{section.title}}",
-              "className": "title"
+              "className": "headline"
             },
             {
-              "id": "f-kalo-byline",
+              "id": "f-kalo-author",
               "type": "text",
-              "x": 18,
+              "x": 14,
               "y": 147,
               "w": 148,
               "h": 10,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line small"
             },
             {
               "id": "f-kalo-s1",
               "type": "text",
               "story": "kalo-biral",
-              "x": 18,
-              "y": 160,
+              "x": 14,
+              "y": 159,
               "w": 148,
-              "h": 70,
-              "columns": 2,
-              "gutter": 6
+              "h": 71,
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
           "id": "p-kalo-2",
-          "template": "body-2col",
+          "template": "body-3col",
           "frames": [
             {
               "id": "f-kalo-s2",
               "type": "text",
               "story": "kalo-biral",
-              "x": 14,
+              "x": 18,
               "y": 18,
               "w": 148,
               "h": 212,
-              "columns": 2,
-              "gutter": 6
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
           "id": "p-kalo-3",
-          "template": "body-2col",
+          "template": "body-3col-art",
           "frames": [
             {
               "id": "f-kalo-s3",
               "type": "text",
               "story": "kalo-biral",
-              "x": 18,
+              "x": 14,
               "y": 18,
               "w": 148,
-              "h": 110,
-              "columns": 2,
-              "gutter": 6
+              "h": 36,
+              "columns": 3,
+              "gutter": 4.5
             },
             {
               "id": "f-kalo-end-art",
               "type": "image",
               "x": -3,
-              "y": 134,
+              "y": 48,
               "w": 186,
-              "h": 119,
-              "src": "assets/rohossholok/gallows.png",
+              "h": 205,
+              "src": "assets/gen/f-kalo-end-art-s11.jpg",
               "fit": "cover",
-              "posY": 40,
+              "posY": 50,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "The morning after a house fire: smoking black ruins, and one freshly plastered bedroom wall still standing; on its white plaster the ghostly bas-relief of a gigantic cat with a rope around its neck; a small crowd of 1840s townspeople in coats and bonnets stares at it, one holding a lantern. Wide composition, smoke and ash in the air."
+              "prompt": "The smoking ruins of a burned two-storey house at dawn: charred beams, collapsed roof, ash drifting through grey light. One white plaster wall still stands, and on it the ghostly relief of a huge cat hanging from a rope. In the foreground the long shadows of a crowd fall across the ash, the onlookers themselves out of frame.",
+              "posX": 50,
+              "className": "inked fade-t"
             }
-          ]
+          ],
+          "folio": false
         }
       ]
     },
@@ -706,9 +746,7 @@
       "pages": [
         {
           "id": "p-fita-open",
-          "template": "opener-top-image",
-          "className": "dark",
-          "bg": "#0B0B0C",
+          "template": "opener-fade",
           "frames": [
             {
               "id": "f-fita-art",
@@ -716,81 +754,84 @@
               "x": -3,
               "y": -3,
               "w": 186,
-              "h": 112,
-              "src": "assets/rohossholok/speckled.png",
+              "h": 118,
+              "src": "assets/gen/f-fita-art-s12.jpg",
               "fit": "cover",
-              "posY": 50,
+              "posY": 40,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "A dark Victorian bedroom in an English country manor at 3 a.m.: a bell-rope hangs beside a small wall ventilator above a bed that is screwed to the floor; a thin speckled swamp adder slides down the rope toward the pillow; on the right a tall detective with a cane strikes at the rope by the light of a single struck match, his companion behind him with a revolver; moonlight through a window. Wide composition."
+              "prompt": "A dark Victorian bedroom at three in the morning: patterned wallpaper, a narrow bed screwed to the floorboards, a bell-pull rope hanging beside a small square ventilator high on the wall. A thin speckled snake slides down the rope toward the pillow. The only light is a single match flame just out of frame, throwing an enormous shadow of a tall man raising a cane across the wallpaper.",
+              "posX": 50,
+              "className": "inked fade-b"
             },
             {
-              "id": "f-fita-fade",
-              "type": "shape",
-              "x": -3,
-              "y": 72,
-              "w": 186,
-              "h": 40,
-              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
-            },
-            {
-              "id": "f-fita-stamp",
+              "id": "f-fita-credit",
               "type": "text",
-              "x": 14,
-              "y": 114,
-              "w": 120,
-              "h": 7,
+              "x": 134,
+              "y": 98,
+              "w": 32,
+              "h": 9,
+              "text": "অলংকরণ **{{section.artist}}**",
+              "className": "art-credit"
+            },
+            {
+              "id": "f-fita-tab",
+              "type": "text",
+              "x": 18,
+              "y": 110,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-fita-title",
               "type": "text",
-              "x": 14,
-              "y": 122,
+              "x": 18,
+              "y": 119,
               "w": 148,
-              "h": 18,
+              "h": 17,
               "text": "# {{section.title}}",
-              "className": "title"
+              "className": "headline"
             },
             {
-              "id": "f-fita-byline",
+              "id": "f-fita-author",
               "type": "text",
-              "x": 14,
-              "y": 141,
+              "x": 18,
+              "y": 137,
               "w": 148,
               "h": 10,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line small"
             },
             {
               "id": "f-fita-s1",
               "type": "text",
               "story": "chitrobichitro-fita",
-              "x": 14,
-              "y": 154,
+              "x": 18,
+              "y": 149,
               "w": 148,
-              "h": 76,
-              "columns": 2,
-              "gutter": 6
+              "h": 81,
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
           "id": "p-fita-2",
-          "template": "body-2col",
+          "template": "body-3col",
           "frames": [
             {
               "id": "f-fita-s2",
               "type": "text",
               "story": "chitrobichitro-fita",
-              "x": 18,
+              "x": 14,
               "y": 18,
               "w": 148,
               "h": 212,
-              "columns": 2,
-              "gutter": 6
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         }
@@ -808,9 +849,7 @@
       "pages": [
         {
           "id": "p-ondho-open",
-          "template": "opener-top-image",
-          "className": "dark",
-          "bg": "#0B0B0C",
+          "template": "opener-fade",
           "frames": [
             {
               "id": "f-ondho-art",
@@ -818,105 +857,101 @@
               "x": -3,
               "y": -3,
               "w": 186,
-              "h": 118,
-              "src": "assets/rohossholok/blind.png",
+              "h": 128,
+              "src": "assets/gen/f-ondho-art-s8.jpg",
               "fit": "cover",
-              "posY": 50,
+              "posY": 45,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "A lost valley high in the Andes enclosed by sheer snow-covered cliffs: windowless stone houses, villagers with closed sunken eyes walking calmly along low guide-walls with sticks, and at the edge of the valley a lone mountaineer in a torn coat looking up at the vast cliff and the first stars of dusk. Wide, epic scale, cold mountain air."
+              "prompt": "A hidden valley high in the Andes sealed in by colossal black cliffs streaked with ice and waterfalls. Far below on the valley floor: terraced fields, water channels and a village of windowless stone houses. A line of tiny dark hooded shadow figures walks beside low guide-walls. Cold dusk light on the snowfields high above; the valley sinking into shadow. Overwhelming scale.",
+              "posX": 50,
+              "className": "inked fade-b"
             },
             {
-              "id": "f-ondho-fade",
-              "type": "shape",
-              "x": -3,
-              "y": 78,
-              "w": 186,
-              "h": 40,
-              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
-            },
-            {
-              "id": "f-ondho-stamp",
+              "id": "f-ondho-credit",
               "type": "text",
-              "x": 14,
+              "x": 134,
+              "y": 108,
+              "w": 32,
+              "h": 9,
+              "text": "অলংকরণ **{{section.artist}}**",
+              "className": "art-credit"
+            },
+            {
+              "id": "f-ondho-tab",
+              "type": "text",
+              "x": 18,
               "y": 120,
-              "w": 120,
-              "h": 7,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-ondho-title",
               "type": "text",
-              "x": 14,
-              "y": 128,
+              "x": 18,
+              "y": 129,
               "w": 148,
-              "h": 18,
+              "h": 17,
               "text": "# {{section.title}}",
-              "className": "title"
+              "className": "headline"
             },
             {
-              "id": "f-ondho-byline",
+              "id": "f-ondho-author",
               "type": "text",
-              "x": 14,
+              "x": 18,
               "y": 147,
               "w": 148,
               "h": 10,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line small"
             },
             {
               "id": "f-ondho-s1",
               "type": "text",
               "story": "ondhoder-desh",
-              "x": 14,
-              "y": 160,
+              "x": 18,
+              "y": 159,
               "w": 148,
-              "h": 70,
-              "columns": 2,
-              "gutter": 6
+              "h": 71,
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
           "id": "p-ondho-2",
-          "template": "body-2col",
+          "template": "body-3col-art",
           "frames": [
+            {
+              "id": "f-ondho-end-art",
+              "type": "image",
+              "x": -3,
+              "y": -3,
+              "w": 76,
+              "h": 256,
+              "src": "assets/gen/f-ondho-end-art-s12.jpg",
+              "fit": "cover",
+              "posX": 40,
+              "filter": {
+                "grayscale": 1
+              },
+              "prompt": "Looking up a sheer ice-glazed cliff at night: the rock wall soars into an enormous sky crowded with cold stars and a faint Milky Way. Halfway up, the small dark shadow shape of a lone climber clings to a crack. Far below at the bottom of the frame, a dark valley with a few tiny windowless houses. Vertigo.",
+              "posY": 50,
+              "className": "inked fade-l"
+            },
             {
               "id": "f-ondho-s2",
               "type": "text",
               "story": "ondhoder-desh",
-              "x": 18,
+              "x": 78,
               "y": 18,
-              "w": 71,
+              "w": 84,
               "h": 212,
-              "columns": 1
-            },
-            {
-              "id": "f-ondho-s3",
-              "type": "text",
-              "story": "ondhoder-desh",
-              "x": 95,
-              "y": 18,
-              "w": 71,
-              "h": 90,
-              "columns": 1
-            },
-            {
-              "id": "f-ondho-end-art",
-              "type": "image",
-              "x": 95,
-              "y": 114,
-              "w": 71,
-              "h": 116,
-              "src": "assets/rohossholok/climb.png",
-              "fit": "cover",
-              "posX": 58,
-              "filter": {
-                "grayscale": 1
-              },
-              "prompt": "A lone mountaineer in a torn coat climbing a sheer icy cliff at night, clinging to the rock with bleeding hands, far below a dark hidden valley with tiny windowless houses, above him an enormous sky full of cold stars. Tall vertical composition."
+              "columns": 2,
+              "gutter": 4.5
             }
           ]
         }
@@ -934,9 +969,7 @@
       "pages": [
         {
           "id": "p-rokto-open",
-          "template": "opener-top-image",
-          "className": "dark",
-          "bg": "#0B0B0C",
+          "template": "opener-fade",
           "frames": [
             {
               "id": "f-rokto-art",
@@ -944,107 +977,101 @@
               "x": -3,
               "y": -3,
               "w": 186,
-              "h": 108,
-              "src": "assets/rohossholok/scarlet.png",
+              "h": 118,
+              "src": "assets/gen/f-rokto-art-s11.jpg",
               "fit": "cover",
-              "posY": 50,
+              "posY": 45,
               "filter": {
                 "grayscale": 1
               },
-              "prompt": "An abandoned Victorian house in Brixton at night: peeling patterned wallpaper, a dark illegible smear of blood high on the wall, a gold wedding ring glinting on bare floorboards; a lean detective kneels with a magnifying glass while two police inspectors in bowler hats watch from the doorway; gaslight through a dusty window, fog outside. Wide composition. The wall smear must not form readable letters."
+              "prompt": "An abandoned Victorian room in Brixton: bare floorboards, wallpaper peeling in long strips, a cold fireplace with a candle stub, a dusty window letting in one slab of grey light. High on the wall in the corner, a dark smear of blood that forms no letters. On the floorboards in the light, a small gold wedding ring. In the doorway, two flat black silhouettes in bowler hats, far back in the gloom.",
+              "posX": 50,
+              "className": "inked fade-b"
             },
             {
-              "id": "f-rokto-fade",
-              "type": "shape",
-              "x": -3,
-              "y": 68,
-              "w": 186,
-              "h": 40,
-              "css": "background: linear-gradient(to bottom, rgba(11,11,12,0), #0B0B0C);"
-            },
-            {
-              "id": "f-rokto-stamp",
+              "id": "f-rokto-credit",
               "type": "text",
-              "x": 14,
+              "x": 134,
+              "y": 98,
+              "w": 32,
+              "h": 9,
+              "text": "অলংকরণ **{{section.artist}}**",
+              "className": "art-credit"
+            },
+            {
+              "id": "f-rokto-tab",
+              "type": "text",
+              "x": 18,
               "y": 110,
-              "w": 120,
-              "h": 7,
+              "w": 148,
+              "h": 8,
               "text": "{{section.label}}",
-              "className": "stamp"
+              "className": "label-tab"
             },
             {
               "id": "f-rokto-title",
               "type": "text",
-              "x": 14,
-              "y": 118,
+              "x": 18,
+              "y": 119,
               "w": 148,
-              "h": 18,
+              "h": 17,
               "text": "# {{section.title}}",
-              "className": "title"
+              "className": "headline"
             },
             {
-              "id": "f-rokto-byline",
+              "id": "f-rokto-author",
               "type": "text",
-              "x": 14,
+              "x": 18,
               "y": 137,
               "w": 148,
               "h": 10,
               "text": "{{section.author}}",
-              "className": "byline"
+              "className": "author-line small"
             },
             {
               "id": "f-rokto-s1",
               "type": "text",
               "story": "rokter-okkhore-aka",
-              "x": 14,
-              "y": 150,
+              "x": 18,
+              "y": 149,
               "w": 148,
-              "h": 80,
-              "columns": 2,
-              "gutter": 6,
-              "style": {
-                "fontSize": 10
-              }
+              "h": 81,
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         },
         {
           "id": "p-rokto-2",
-          "template": "body-2col",
+          "template": "body-3col",
           "frames": [
             {
               "id": "f-rokto-s2",
+              "type": "text",
+              "story": "rokter-okkhore-aka",
+              "x": 14,
+              "y": 18,
+              "w": 148,
+              "h": 212,
+              "columns": 3,
+              "gutter": 4.5
+            }
+          ]
+        },
+        {
+          "id": "p-rokto-3",
+          "template": "body-3col",
+          "frames": [
+            {
+              "id": "f-rokto-s3",
               "type": "text",
               "story": "rokter-okkhore-aka",
               "x": 18,
               "y": 18,
               "w": 148,
               "h": 212,
-              "columns": 2,
-              "gutter": 6,
-              "style": {
-                "fontSize": 10
-              }
-            }
-          ]
-        },
-        {
-          "id": "p-rokto-3",
-          "template": "body-2col",
-          "frames": [
-            {
-              "id": "f-rokto-s3",
-              "type": "text",
-              "story": "rokter-okkhore-aka",
-              "x": 14,
-              "y": 18,
-              "w": 148,
-              "h": 212,
-              "columns": 2,
-              "gutter": 6,
-              "style": {
-                "fontSize": 10
-              }
+              "columns": 3,
+              "gutter": 4.5
             }
           ]
         }
@@ -1070,14 +1097,17 @@
               "y": -3,
               "w": 186,
               "h": 256,
-              "src": "assets/placeholders/ghat.png",
+              "src": "assets/gen/f-back-art-s11.jpg",
               "fit": "cover",
               "filter": {
                 "grayscale": 1
               },
               "style": {
                 "opacity": 0.5
-              }
+              },
+              "prompt": "A vast still black river at night seen from the bank, utterly calm; in the far distance one tiny boat with a single lantern, its reflection a long trembling line on the water; mist lying low; a thin crescent moon behind torn cloud. No people.",
+              "posX": 50,
+              "posY": 50
             },
             {
               "id": "f-back-teaser",

@@ -1,0 +1,15 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "A hidden valley high in the Andes sealed in by colossal black cliffs streaked with ice and waterfalls. Far below on the valley floor: terraced fields, water channels and a village of windowless stone houses. A line of tiny dark hooded shadow figures walks beside low guide-walls. Cold dusk light on the snowfields high above; the valley sinking into shadow. Overwhelming scale.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 8,
+  "steps": 8,
+  "size": [
+    1824,
+    1248
+  ],
+  "frame": "f-ondho-art",
+  "created": "2026-12-06T23:18:48.723577+00:00"
+}

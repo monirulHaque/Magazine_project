@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অন্ধকারনামা · পড়ুন</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B0B0C'/><circle cx='16' cy='17' r='6' fill='%23B8842C'/><circle cx='16' cy='17' r='2.5' fill='%230B0B0C'/></svg>">
+  <link rel="stylesheet" href="/magazine/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/magazine/theme.css" id="theme-css">
+  <link rel="stylesheet" href="/css/flip.css">
+</head>
+<body>
+  <header id="fb-bar" role="toolbar" aria-label="Magazine viewer">
+    <button id="fb-zoom" title="Zoom in (Z)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+    <button id="fb-thumbs" title="Thumbnails (T)" aria-label="Thumbnails"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+    <span class="fb-sep"></span>
+    <button id="fb-first" title="First page (Home)" aria-label="First page"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button>
+    <button id="fb-prev" title="Previous page (←)" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <label class="fb-pagebox"><span class="sr">Page number</span><input id="fb-page" type="text" inputmode="numeric" autocomplete="off"><span id="fb-total"></span></label>
+    <button id="fb-next" title="Next page (→)" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button id="fb-last" title="Last page (End)" aria-label="Last page"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button>
+    <span class="fb-sep"></span>
+    <button id="fb-sound" title="Page-turn sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button id="fb-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <form id="fb-search" role="search"><label class="sr" for="fb-q">Search</label><input id="fb-q" type="search" placeholder="খুঁজুন…"><button title="Search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+    <a id="fb-newtab" target="_blank" title="Open in a new tab" hidden><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+    <button id="fb-close" title="Close (Esc)" hidden>✕</button>
+  </header>
+
+  <main id="fb-stage">
+    <div id="fb-scroller"><div id="fb-sizer"><div id="fb-book" class="book"></div></div></div>
+    <button id="fb-side-prev" class="fb-side left" aria-label="Previous page">‹</button>
+    <button id="fb-side-next" class="fb-side right" aria-label="Next page">›</button>
+    <div id="fb-loading">পাতা সাজানো হচ্ছে…</div>
+  </main>
+
+  <aside id="fb-panel" hidden>
+    <div class="fb-panel-head"><span id="fb-panel-title"></span><button id="fb-panel-close" aria-label="Close">✕</button></div>
+    <div id="fb-panel-body"></div>
+  </aside>
+
+  <div id="fb-store" aria-hidden="true"></div>
+  <script type="module" src="/js/flip.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "label": "Body · 3 columns + art at the bottom",
+  "description": "Text on top, an illustration rising from the bottom edge into the text",
+  "order": 13,
+  "page": {
+    "frames": [
+      {
+        "type": "text",
+        "story": "$story",
+        "x": 18,
+        "y": 18,
+        "w": 148,
+        "h": 120,
+        "columns": 3,
+        "gutter": 4.5
+      },
+      {
+        "type": "image",
+        "x": -3,
+        "y": 128,
+        "w": 186,
+        "h": 125,
+        "src": "",
+        "fit": "cover",
+        "filter": {
+          "grayscale": 1
+        },
+        "className": "inked fade-t"
+      }
+    ]
+  }
+}

@@ -177,58 +177,31 @@ exportMenu.querySelectorAll("button").forEach((b) =>
   })
 );
 
-// ---------- reader (flip through spreads) ----------
+// ---------- reader: the flipbook viewer (flip.html) in an overlay ----------
 const reader = $("reader");
-let readerIdx = 0;
-function readerSpreads() {
-  const pages = allPages(S.issue);
-  const out = [[null, pages[0]]];
-  for (let i = 1; i < pages.length; i += 2) out.push([pages[i], pages[i + 1] || null]);
-  return out;
-}
-function showReader() {
-  const spreads = readerSpreads();
-  readerIdx = Math.max(0, Math.min(spreads.length - 1, readerIdx));
-  const W = S.mag.trim.w * MM;
-  const H = S.mag.trim.h * MM;
-  const scale = Math.min((innerWidth - 120) / (2 * W), (innerHeight - 100) / H);
-  const stage = h("div.reader-spread", { style: { width: `${2 * W}px`, height: `${H}px`, transform: `scale(${scale})` } });
-  for (const e of spreads[readerIdx]) {
-    if (!e) {
-      stage.append(h("div.reader-blank", { style: { width: `${W}px`, height: `${H}px` } }));
-      continue;
-    }
-    const src = document.querySelector(`#canvas .page[data-page="${CSS.escape(e.page.id)}"]`);
-    const c = src ? src.cloneNode(true) : h("div");
-    c.classList.remove("current");
-    c.querySelectorAll(".handles,.snapline").forEach((x) => x.remove());
-    c.querySelectorAll(".selected").forEach((x) => x.classList.remove("selected"));
-    stage.append(c);
-  }
-  $("reader-stage").replaceChildren(stage);
-  $("reader-count").textContent = `${readerIdx + 1} / ${spreads.length}`;
-}
 async function openReader() {
-  await renderNow();
+  await flushSave();
   const cur = currentPage();
-  readerIdx = cur ? Math.ceil(cur.index / 2) : 0;
+  const frame = h("iframe", { src: `/flip.html?issue=${encodeURIComponent(S.issueId)}&embed=1#p=${(cur?.index ?? 0) + 1}`, title: "Magazine preview" });
+  reader.replaceChildren(frame);
   reader.hidden = false;
-  showReader();
+  frame.addEventListener("load", () => frame.contentWindow.focus(), { once: true });
+}
+function closeReader() {
+  reader.hidden = true;
+  reader.replaceChildren();
 }
 $("btn-reader").addEventListener("click", openReader);
-$("reader-close").addEventListener("click", () => (reader.hidden = true));
-$("reader-prev").addEventListener("click", () => { readerIdx--; showReader(); });
-$("reader-next").addEventListener("click", () => { readerIdx++; showReader(); });
-addEventListener("resize", () => !reader.hidden && showReader());
+addEventListener("message", (e) => {
+  if (e.origin !== location.origin) return;
+  if (e.data?.type === "flip-close") closeReader();
+});
 
 // ---------- keyboard ----------
 let clipboard = [];
 document.addEventListener("keydown", (e) => {
   if (!reader.hidden) {
-    if (e.key === "Escape") reader.hidden = true;
-    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { readerIdx++; showReader(); }
-    if (e.key === "ArrowLeft" || e.key === "PageUp") { readerIdx--; showReader(); }
-    e.preventDefault();
+    if (e.key === "Escape") closeReader();
     return;
   }
   const typing = e.target.closest("input,textarea,select,[contenteditable]");

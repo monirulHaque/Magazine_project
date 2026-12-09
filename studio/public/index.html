@@ -42,7 +42,7 @@
       <button data-toggle="bleed" title="Show the 3 mm bleed area">Bleed</button>
       <button data-toggle="paper" title="Paper shadows and gutter">Paper</button>
     </div>
-    <button id="btn-reader" title="Flip through the issue like a real magazine">📖 Read</button>
+    <button id="btn-reader" title="Preview the issue as a page-turning magazine">📖 Preview</button>
     <div class="export">
       <button id="btn-export" class="primary">Export PDF ▾</button>
       <div id="export-menu" class="menu" hidden>
@@ -83,12 +83,7 @@
     </aside>
   </main>
 
-  <div id="reader" hidden>
-    <div id="reader-stage"></div>
-    <button id="reader-prev" class="reader-nav left" title="Previous (←)">‹</button>
-    <button id="reader-next" class="reader-nav right" title="Next (→)">›</button>
-    <div class="reader-bar"><span id="reader-count"></span><button id="reader-close">Close (Esc)</button></div>
-  </div>
+  <div id="reader" hidden></div>
 
   <div id="toasts"></div>
   <script type="module" src="/js/main.js"></script>

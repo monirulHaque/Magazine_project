@@ -33,10 +33,12 @@ layout change in the app with Ctrl+Z.
 | Command | What it does |
 |---|---|
 | `npm run studio` | Start the layout app and open the browser |
+| http://localhost:4321/flip.html?issue=<issue>#p=12 | **Flipbook preview** (page-turn reader with zoom, thumbnails, page box, search, sound, full screen; live-reloads). In the studio: **📖 Preview** button |
 | `npm run check -- <issue>` | Lay out the issue in headless Chrome; report overflowing stories, missing images, frames outside bleed. Exit code 2 if something is wrong |
 | `npm run snap -- <issue> --pages 4-7` | Render pages to PNG in `exports/snaps/` — **Read these images to see your layout** |
 | `npm run pdf -- <issue> --mode digital\|print\|marks` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks) |
 | `npm run gen -- <issue> --prompt "…" --aspect 3:4 --size 2K [--frame f-id] [--ref assets/x.png]` | Generate an image with Nano Banana; `--frame` puts it into that image frame |
+| `python scripts/local_gen.py <issue> --frames f-a,f-b --variants 3` (or `--all`; `--place f-a=assets/gen/x.jpg`) | **Local GPU art** (stable-diffusion.cpp + Z-Image Turbo) from each frame's `prompt` + `style-prompt.txt`; writes `assets/gen/<frame>-s<seed>.jpg` + sidecar; review variants, then `--place` the best |
 | `npm run gen-briefs -- <issue> [--dry] [--all]` | Generate Nano Banana art for every image frame that has an art brief (`prompt`) and whose picture is empty/placeholder/interim; places it in the frame |
 | `npm run extract-story -- file.pdf 26-29 out.md [--headings 10.5,13.5]` | Pull the running story text out of a laid-out Bangla PDF (fixes doubled vowel signs, column/band order, paragraphs) |
 | `npm run panel-art -- file.pdf 26 out.png [--trim-top 0.13] [--trim-bottom 0.2] [--min-size 120]` | Render a PDF page's comic panel as a PNG (caption text removed) |
@@ -102,26 +104,37 @@ Markdown with optional front matter (`dropcap: true`). Blank line = new paragrap
 `<div class="pullquote">…</div>` (kept whole), `<!-- next-frame -->`, `<!-- next-column -->`.
 Long stories: add pages with a 2-column body frame using the same `story` until `npm run check` says it fits.
 
-### Theme classes (theme.css)
+### House style (theme.css) — modelled on Anyadin-style Bangla periodicals
 
-Frames: `title` (`title big`), `subtitle`, `byline`, `hook`, `stamp`, `label`, `caption`, `masthead`, `tagline`,
-`issue-line`, `coverline`, `age-badge`, `editorial`, `case-box`, `dossier-tag`, `dark-box`, `teaser`, `credits`,
-`big-number`, `flash`, `light`, `center`, `grain`. Pages: `dark` (with `bg: "#0B0B0C"`).
-Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --lantern`. Body font Tiro Bangla;
-display Galada; sans Hind Siliguri. Add new classes to `theme.css` rather than long inline `css`.
+- Pages are **aged paper** (texture in `.page-bg`); `dark` pages (cover, classics divider, back cover) stay black.
+- **Story opener** (template `opener-fade`): art across the top with `className: "inked fade-b"` so it dissolves into the
+  paper; `art-credit` ("অলংকরণ **{{section.artist}}**") at the art's bottom corner; `label-tab` (red tab, `**bold**` part
+  becomes a dark badge, e.g. `ধারাবাহিক **পর্ব ৬**`); `headline` (heavy red, outlined; `small`/`big` variants);
+  `author-line` (`small` for long credits); body text **3 columns**, justified, gutter 4.5 mm.
+- Body pages: `body-3col`; `body-3col-art` = text on top + art rising from the bottom (`fade-t`). Tall art at the outer
+  edge: `fade-l`/`fade-r` (mirror them on left pages). `fade-all` = soft vignette. `photo` = white-bordered photo.
+- Automatic on every fiction/non-fiction page: **edge tab** with the section label on the outer edge (`magazine.json`
+  `edgeLabel`; a page/section can set `edgeLabel` text or `false`), and folio = page number + magazine name (`folio.label: "magazine"`).
+- Other classes: `standfirst`, `credits-box` (editorial masthead column, `#### role` + name), `case-box`, `dossier-tag`,
+  `caption`, `stamp`, `masthead`, `tagline`, `issue-line`, `coverline` (`##` = main cover story, `###` = others),
+  `age-badge`, `editorial`, `teaser`, `big-number`, `dark-box`, `grain`, `light`, `center`; older `title`/`byline`/`hook` still work.
+- Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --blood --lantern`. Body font Tiro Bangla
+  (9.8 pt); headlines Noto Serif Bengali 900; display Galada (masthead, folio); sans Hind Siliguri.
+  Add new classes to `theme.css` rather than long inline `css`.
 
 ## Rules
 
 - Keep `issue.json` valid JSON with unique ids; never remove frames or sections the user didn't ask to remove.
 - Ids: frames `f-…`, pages `p-…`, sections `s-…`; story ids are file names (a-z, 0-9, -).
 - Bangla text: Unicode only, Bangla Academy spelling, Bangla numerals in body text. Never let an image model render Bangla text: titles are always typeset.
-- Images: monochrome house style (see `style-prompt.txt`). Prompts in English work best. Keep the sidecar `.json` (it is the AI-credit record). In non-fiction, AI images must be captioned as reconstructions (পুনর্নির্মিত চিত্র).
+- Images: **the local model**: `scripts/local_gen.py` drives the owner's stable-diffusion.cpp (`E:\llm\sd\sd-cli.exe`) with Z-Image Turbo (`E:\llm\models\image`) on the RTX 3050. No Canva. Nano Banana only if its key ever gets billing. Dark, uncanny, gritty, painterly near-monochrome (`style-prompt.txt`).
+  **The environment is the subject; people appear only as shadows** (cast shadows on walls/floors, or small distant black silhouettes). **Never show human faces.** Write every art brief (`prompt`, natural language) this way.  Prompts in English work best. Keep the sidecar `.json` (it is the AI-credit record). In non-fiction, AI images must be captioned as reconstructions (পুনর্নির্মিত চিত্র).
 - Image generation costs money: don't generate images unless the user asks. Give every new image frame a `prompt` (art brief) so `gen-briefs` can fill it later.
 - Asset sidecars with `"interim": true` or `"placeholder": true` mark stand-in art that `gen-briefs` will replace.
 - `assets/rohossholok/` holds panels taken from the owner's own রহস্যলোক PDF (Dec 2026), darkroomed as interim art.
 - Never read aloud, log or commit `.env`.
-- The studio code is vanilla ES modules (`studio/public/js`): `render.js` (page renderer shared with PDF),
-  `flow.js` (text threading), `canvas.js` (editor interactions), `print.js` (PDF/snapshot view),
+- The studio code is vanilla ES modules (`studio/public/js`): `render.js` (page renderer shared with PDF and the flipbook),
+  `flow.js` (text threading), `canvas.js` (editor interactions), `print.js` (PDF/snapshot view), `flip.js` + `flip.html` + `css/flip.css` (flipbook preview),
   `studio/server.mjs` (API + file watcher), `studio/lib/gemini.mjs` (Nano Banana).
 
 ## Git

@@ -1,0 +1,15 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "Looking up a sheer ice-glazed cliff at night: the rock wall soars into an enormous sky crowded with cold stars and a faint Milky Way. Halfway up, the small dark shadow shape of a lone climber clings to a crack. Far below at the bottom of the frame, a dark valley with a few tiny windowless houses. Vertigo.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 12,
+  "steps": 8,
+  "size": [
+    1152,
+    2016
+  ],
+  "frame": "f-ondho-end-art",
+  "created": "2026-12-06T23:28:26.897573+00:00"
+}

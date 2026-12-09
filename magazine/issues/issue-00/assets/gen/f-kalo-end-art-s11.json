@@ -1,0 +1,15 @@
+{
+  "ai": true,
+  "tool": "stable-diffusion.cpp (local)",
+  "model": "Z-Image Turbo Q4_K (stable-diffusion.cpp, local)",
+  "prompt": "The smoking ruins of a burned two-storey house at dawn: charred beams, collapsed roof, ash drifting through grey light. One white plaster wall still stands, and on it the ghostly relief of a huge cat hanging from a rope. In the foreground the long shadows of a crowd fall across the ash, the onlookers themselves out of frame.",
+  "style": "Style: dark, uncanny horror concept art: a moody painterly digital painting with rough visible brushstrokes and gritty texture, like a still from a bleak survival-horror film.\nThe ENVIRONMENT is the subject: the place itself (rooms, ruins, rivers, cliffs, walls, light and fog) fills the frame and carries the dread. Wide or deep compositions with strong perspective and layered depth.\nPeople appear only as shadows: long cast shadows on walls and floors, or small flat black silhouettes far away in the space. Never a close figure, never any face or facial detail.\nDeep crushed blacks and thick fog; one harsh light source (lantern, match, moon, a bare bulb) carving shapes and shadows out of the darkness. Near-monochrome: black, charcoal and cold grey only, desaturated.\nQuiet dread rather than gore. No text, no letters, no logo, no watermark, no frame or border. Not a cartoon, not anime, not a glossy 3D render.",
+  "seed": 11,
+  "steps": 8,
+  "size": [
+    1824,
+    1248
+  ],
+  "frame": "f-kalo-end-art",
+  "created": "2026-12-06T23:25:49.578110+00:00"
+}

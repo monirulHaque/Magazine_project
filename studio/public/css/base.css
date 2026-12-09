@@ -26,4 +26,5 @@
 .flow-break { display: none; }
 .guides, .story-tag, .img-empty { display: none; }
 .folio { position: absolute; z-index: 9000; }
+.edge-label { position: absolute; z-index: 8900; pointer-events: none; }
 .fig img { max-width: 100%; }
