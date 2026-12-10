@@ -16,6 +16,7 @@
     "panel-art": "python scripts/pdf_panel_art.py"
   },
   "dependencies": {
+    "@fontsource-variable/noto-serif-bengali": "^5.3.1",
     "@fontsource/anek-bangla": "^5.3.0",
     "@fontsource/atma": "^5.3.0",
     "@fontsource/galada": "^5.3.0",

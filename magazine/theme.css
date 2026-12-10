@@ -22,11 +22,11 @@
   --oxblood-light: #b35a57;
   --blood: #962420;
   --lantern: #b8842c;
-  --body: "Kalpurush", "Tiro Bangla", "Noto Serif Bengali", serif;
-  --serif-bold: "Kalpurush", "Noto Serif Bengali", serif;
-  --heavy: "Kalpurush", "Noto Serif Bengali", serif;
-  --sans: "Kalpurush", "Hind Siliguri", sans-serif;
-  --cond: "Kalpurush", "Anek Bangla", sans-serif;
+  --body: "Noto Serif Bengali Text", "Noto Serif Bengali", serif;
+  --serif-bold: "Noto Serif Bengali Text", "Noto Serif Bengali", serif;
+  --heavy: "Noto Serif Bengali Heavy", "Noto Serif Bengali", serif;
+  --sans: "Hind Siliguri", sans-serif;
+  --cond: "Anek Bangla", "Hind Siliguri", sans-serif;
   --display: "Galada", "Tiro Bangla", serif;
   --type: "Special Elite", "Hind Siliguri", monospace;
   /* aged paper: fine fibre noise + large soft stains (baked into paper.jpg; kept for re-baking) */
@@ -39,8 +39,8 @@
   background: var(--paper);
   color: #1b1816;
   font-family: var(--body);
-  font-size: 9.8pt;
-  line-height: 1.56;
+  font-size: 9.3pt;
+  line-height: 1.46;
   font-kerning: normal;
   font-synthesis: none; /* never fake bold/italic: fake styles become uncopyable outlines in the PDF */
 }
@@ -72,7 +72,7 @@
 .edge-left span { padding-left: 2.2mm; }
 
 /* ---------- flowing story text: dense, justified ---------- */
-.story-text { text-align: justify; text-justify: inter-word; hyphens: none; }
+.story-text { text-align: justify; text-justify: inter-word; hyphens: none; word-spacing: -.03em; }
 .story-text p { margin: 0; text-indent: 1.1em; orphans: 2; widows: 2; }
 .story-text p.story-start,
 .story-text p.split-tail,
@@ -104,7 +104,7 @@
   margin: .02em .1em 0 0; color: var(--blood);
 }
 .page.dark .dropcap { color: var(--oxblood-light); }
-.flash .story-text, .frame.flash .frame-content { font-size: 11pt; line-height: 1.66; }
+.flash .story-text, .frame.flash .frame-content { font-size: 10.4pt; line-height: 1.55; }
 
 /* ---------- inline text boxes ---------- */
 .frame-text > .frame-content:not(.flow) p { margin: 0 0 .35em; }
@@ -119,8 +119,8 @@
 .label-tab p { width: max-content; background: var(--blood); color: #f7efe2; padding: 1.6mm 3mm 1.3mm; box-shadow: .5mm .5mm 0 rgba(0,0,0,.2); }
 .label-tab strong { font: 700 9pt/1 var(--sans); background: #1b1816; color: #f7efe2; margin: -1.6mm -3mm -1.3mm 3mm; padding: 1.6mm 2.5mm 1.3mm; }
 .label-tab.right p { margin-left: auto; }
-/* red headline in Kalpurush (Sutonny style, like Anyadin's headlines) */
-.headline > .frame-content { font: 400 38pt/1.08 var(--heavy); color: var(--blood); letter-spacing: -.005em; }
+/* red headline: heavy Noto Serif Bengali */
+.headline > .frame-content { font: 700 34pt/1.15 var(--heavy); color: var(--blood); letter-spacing: -.005em; }
 .headline.big > .frame-content { font-size: 46pt; }
 .headline.small > .frame-content { font-size: 26pt; }
 .headline h1, .headline h2, .headline p { font: inherit; margin: 0; }
@@ -184,7 +184,7 @@
 
 /* ---------- editorial page ---------- */
 .editorial h2 { font: 900 22pt/1.2 var(--heavy); margin: 0 0 3mm; color: var(--blood); }
-.editorial p { text-indent: 0; margin: 0 0 .65em !important; font-size: 10.5pt; line-height: 1.66; text-align: justify; }
+.editorial p { text-indent: 0; margin: 0 0 .6em !important; font-size: 10pt; line-height: 1.52; text-align: justify; }
 .editorial p:last-child { text-align: right; font-family: var(--display); font-size: 14pt; color: var(--blood); }
 .editorial blockquote { margin: 3mm 0; font: 800 12pt/1.45 var(--heavy); color: var(--blood); }
 .editorial blockquote p { font: inherit !important; color: inherit !important; text-align: left !important; }

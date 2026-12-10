@@ -18,10 +18,15 @@
 @import url("/fonts/atma/700.css");
 @import url("/fonts/special-elite/400.css");
 
-/* Kalpurush (SIL OFL, Avro font project) is the Unicode font in the
-   SutonnyMJ style used by Anyadin and most Bangladeshi magazines; unlike SutonnyMJ it is real
-   Unicode, so text copied from the PDF is proper Bangla. The others come from node_modules/@fontsource. */
-@font-face { font-family: "Kalpurush"; src: url("fonts/kalpurush.ttf") format("truetype"); font-weight: 100 500; font-style: normal; font-display: block; }
-/* Kalpurush has no bold. Bold Bangla (author names, tabs, cover lines) uses Noto Serif Bengali Bold,
-   a real bold face: a synthesized ("fake") bold is drawn as outlines in the PDF and cannot be copied. */
-@font-face { font-family: "Kalpurush"; src: url("/fonts/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2") format("woff2"); font-weight: 600 1000; font-style: normal; font-display: block; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+/* Body text: "Noto Serif Bengali Text" = Noto Serif Bengali (SIL OFL) pinned at 88 % width, made with
+   fontTools (Bengali + Latin subsets merged into one file, so commas and dashes copy without stray spaces) from @fontsource-variable/noto-serif-bengali. A clean, even book face that stays easy to read in
+   narrow columns; the slightly narrow cut fits more words per line, so justified lines get small word gaps.
+   They are static fonts on purpose: Chrome draws variable fonts as uncopyable Type3 outlines in PDFs. */
+@font-face { font-family: "Noto Serif Bengali Text"; src: url("fonts/noto-serif-bengali-text-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Serif Bengali Text"; src: url("fonts/noto-serif-bengali-text-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+/* Headlines, cover lines, pull quotes: "Noto Serif Bengali Heavy" = the same font at full width, static 600-900,
+   one file per weight (Bengali + Latin merged) so punctuation copies cleanly. */
+@font-face { font-family: "Noto Serif Bengali Heavy"; src: url("fonts/noto-serif-bengali-heavy-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Serif Bengali Heavy"; src: url("fonts/noto-serif-bengali-heavy-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Serif Bengali Heavy"; src: url("fonts/noto-serif-bengali-heavy-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Serif Bengali Heavy"; src: url("fonts/noto-serif-bengali-heavy-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: block; }

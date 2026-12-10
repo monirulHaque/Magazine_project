@@ -27,43 +27,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---- stage + book ---- */
 #fb-stage { position: absolute; inset: 0; }
-#fb-scroller { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+#fb-scroller { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
 #fb-stage.zoomed #fb-scroller { overflow: auto; place-items: start; cursor: grab; }
 #fb-stage.zoomed #fb-scroller.dragging { cursor: grabbing; }
 #fb-sizer { position: relative; flex: none; }
 #fb-stage.zoomed #fb-sizer { margin: 70px auto 40px; }
-.book { position: absolute; left: 0; top: 0; transform-origin: 0 0; perspective: 3200px; }
-.book .half, .book .leaf { position: absolute; top: 0; }
-.book .half { overflow: hidden; background: transparent; }
-.book .half.right, .book .leaf.on-right { left: var(--pw); }
-.book.single .half.right, .book.single .leaf.on-right { left: 0; }
-.book .half > .page, .book .face > .page { position: absolute; left: 0; top: 0; }
-.book .half:not(:empty), .book .leaf .face { box-shadow: 0 6px 30px rgba(0,0,0,.55); }
-/* gutter shading */
-.book .half.left::after, .book .half.right::after, .book .face::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18mm; pointer-events: none; z-index: 9800; }
-.book .half.left::after, .book .face.as-left::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.28), rgba(0,0,0,.06) 40%, transparent); }
-.book .half.right::after, .book .face.as-right::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.30), rgba(0,0,0,.07) 40%, transparent); }
+.book { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.book .half { position: absolute; top: 0; overflow: hidden; background: transparent; }
+.book .half.right { left: var(--pw); }
+.book.single .half.right { left: 0; }
+.book .half > .page, .book .fz-page > .page { position: absolute; left: 0; top: 0; }
+.book .half:not(:empty) { box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.35); }
+/* gutter: pages curve down into the spine */
+.book .half.left::after, .book .half.right::after, .book .fz-page::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22mm; pointer-events: none; z-index: 9800; }
+.book .half.left::after, .book .fz-page.as-left::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.32), rgba(0,0,0,.12) 12%, rgba(0,0,0,.03) 45%, transparent); }
+.book .half.right::after, .book .fz-page.as-right::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.34), rgba(0,0,0,.13) 12%, rgba(0,0,0,.03) 45%, transparent); }
+.book.single .half.right::after, .book.single .fz-page.as-right::after { width: 9mm; }
 .book .half:empty::after { display: none; }
-/* page edges (stack of paper) */
-.book .half.right:not(:empty) { border-right: 3px solid #cfc6b4; }
-.book .half.left:not(:empty) { border-left: 3px solid #cfc6b4; margin-left: -3px; }
-/* the turning leaf */
-.book .leaf { transform-style: preserve-3d; z-index: 50; transition: transform var(--flip-ms, 700ms) cubic-bezier(.45,.05,.3,1); }
-.book .leaf.on-right { transform-origin: 0 50%; }
-.book .leaf.on-left { left: 0; transform-origin: 100% 50%; }
-.book .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--paper, #efe7d6); }
-.book .face.back { transform: rotateY(180deg); }
-.book .face .shade { position: absolute; inset: 0; z-index: 9900; pointer-events: none; opacity: 0; transition: opacity var(--flip-ms, 700ms) ease; }
-.book .leaf.on-right .front .shade { background: linear-gradient(to left, rgba(0,0,0,.35), rgba(0,0,0,.05)); }
-.book .leaf.on-right .back .shade { background: linear-gradient(to left, rgba(255,255,255,.18), rgba(0,0,0,.25)); }
-.book .leaf.on-left .front .shade { background: linear-gradient(to right, rgba(0,0,0,.35), rgba(0,0,0,.05)); }
-.book .leaf.on-left .back .shade { background: linear-gradient(to right, rgba(255,255,255,.18), rgba(0,0,0,.25)); }
-.book .leaf.turning .shade { opacity: 1; }
-/* folded corner hint on hover */
-.book .corner { position: absolute; bottom: 0; width: 22mm; height: 22mm; z-index: 60; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.book .corner.right { right: 0; background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,.12) 50%, #f3ece0 58%, #d9cfbd 100%); }
-.book .corner.left { left: 0; background: linear-gradient(225deg, transparent 50%, rgba(0,0,0,.12) 50%, #f3ece0 58%, #d9cfbd 100%); }
-#fb-stage:not(.zoomed) .book.hover-right .corner.right, #fb-stage:not(.zoomed) .book.hover-left .corner.left { opacity: 1; }
+/* page block: edges of the pages underneath */
+.book .half.right:not(:empty) { box-shadow: 0 8px 30px rgba(0,0,0,.5), 1px 0 0 #d8cfbd, 2px 0 0 #c9bfab, 3px 1px 0 #dbd2c0, 4px 1px 0 #bfb49f, 5px 2px 0 #d3c9b6; }
+.book .half.left:not(:empty) { box-shadow: 0 8px 30px rgba(0,0,0,.5), -1px 0 0 #d8cfbd, -2px 0 0 #c9bfab, -3px 1px 0 #dbd2c0, -4px 1px 0 #bfb49f, -5px 2px 0 #d3c9b6; }
+
+/* the turning leaf (flip.js): front, folded-over back ("flap") and the shadow it casts */
+.book .fz { position: absolute; top: 0; width: 0; height: 100%; z-index: 50; pointer-events: none; }
+.book .fz > div, .book .fz-flapwrap > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.book .fz-page { overflow: hidden; background: #efe7d6; will-change: transform, clip-path; }
+.book .fz-page.blank { background: #e9e0cd url("/magazine/paper.jpg") center / 100% 100%; }
+.book .fz-shade { position: absolute; inset: 0; z-index: 9900; pointer-events: none; }
+.book .fz-cast { pointer-events: none; }
 .book .page .guides, .book .page .story-tag, .book .page .img-empty { display: none !important; }
 
 /* side arrows */

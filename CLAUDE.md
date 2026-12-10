@@ -33,7 +33,7 @@ layout change in the app with Ctrl+Z.
 | Command | What it does |
 |---|---|
 | `npm run studio` | Start the layout app and open the browser |
-| http://localhost:4321/flip.html?issue=<issue>#p=12 | **Flipbook preview** (page-turn reader with zoom, thumbnails, page box, search, sound, full screen; live-reloads). In the studio: **📖 Preview** button |
+| http://localhost:4321/flip.html?issue=<issue>#p=12 | **Flipbook preview** (paper-fold page turns: drag a page or its corner, hover a corner to peel it; synthesised page-turn sound; zoom, thumbnails, page box, search, full screen; live-reloads). In the studio: **📖 Preview** button |
 | `npm run check -- <issue>` | Lay out the issue in headless Chrome; report overflowing stories, missing images, frames outside bleed. Exit code 2 if something is wrong |
 | `npm run snap -- <issue> --pages 4-7` | Render pages to PNG in `exports/snaps/` — **Read these images to see your layout** |
 | `npm run pdf -- <issue> --mode digital\|print\|marks [--out f.pdf] [--dpi 200] [--raw]` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks). Then runs `scripts/pdf_finish.py` (PyMuPDF): one /ActualText per word so Bangla copies cleanly in Chrome/Edge, an invisible full-width marker so Chrome's viewer reads narrow-column pages as horizontal lines, and pictures re-encoded as JPEG at `--dpi` (200 digital / 300 print). `--raw` skips it |
@@ -119,9 +119,10 @@ Long stories: add pages with a 2-column body frame using the same `story` until 
   `caption`, `stamp`, `masthead`, `tagline`, `issue-line`, `coverline` (`##` = main cover story, `###` = others),
   `age-badge`, `editorial`, `teaser`, `big-number`, `dark-box`, `grain`, `light`, `center`; older `title`/`byline`/`hook` still work.
 - Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --blood --lantern` (reds are deliberately muted).
-  Text font **Kalpurush** (`magazine/fonts/kalpurush.ttf`, SIL OFL): the Unicode font in the SutonnyMJ style Anyadin uses
-  (SutonnyMJ itself is Bijoy/ANSI, so its text can't be copied). Body 9.8 pt; headlines Kalpurush regular 38 pt; bold Bangla
-  maps to Noto Serif Bengali Bold (fonts.css). Display Galada (masthead, folio). Paper texture = `magazine/paper.jpg`.
+  Body text **Noto Serif Bengali Text** (`magazine/fonts/noto-serif-bengali-text-400/700.woff2`, SIL OFL): Noto Serif Bengali
+  pinned at 88 % width with fontTools, static 400/700 (variable fonts become uncopyable Type3 in Chrome PDFs). Body
+  9.3 pt / 1.46, justified, word-spacing −.03em. Headlines and heavy text: "Noto Serif Bengali Heavy" (`noto-serif-bengali-heavy-600…900.woff2`, full width); small labels,
+  captions, folio text: Hind Siliguri. Display Galada (masthead, folio). Paper texture = `magazine/paper.jpg`.
   Add new classes to `theme.css` rather than long inline `css`.
 - **PDF-safe CSS (copyable text):** no `text-shadow`, `-webkit-text-stroke`, `mix-blend-mode`, or `transform` on text, and no
   synthesized bold (`font-synthesis: none`): Chrome turns them into duplicated text, outlines, or transparency groups that
