@@ -1,4 +1,4 @@
-# অন্ধকারনামা Studio
+# ছায়াপথ Studio
 
 A local web app for laying out the magazine: write, arrange pages, place and generate images, view it as a real
 180 × 250 mm magazine, and export print-ready PDFs. Claude Code can edit the same files and the app updates live.

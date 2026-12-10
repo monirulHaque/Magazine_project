@@ -1,4 +1,4 @@
-// অন্ধকারনামা Studio: local server for the magazine layout app.
+// ছায়াপথ Studio: local server for the magazine layout app.
 // No framework: node:http + the file store. Start with `npm run studio`.
 import http from "node:http";
 import fs from "node:fs";
@@ -26,6 +26,7 @@ const MIME = {
   ".gif": "image/gif",
   ".avif": "image/avif",
   ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
   ".woff": "font/woff",
   ".pdf": "application/pdf",
   ".ico": "image/x-icon",

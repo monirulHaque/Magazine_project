@@ -1,4 +1,4 @@
-# অন্ধকারনামা — magazine workspace (guide for Claude Code)
+# ছায়াপথ — magazine workspace (guide for Claude Code)
 
 This folder is a Bangla dark-horror/mystery monthly magazine **and** the local layout studio used to build it.
 The full editorial plan is in `Magazine_Master_Plan.md`. The owner writes text with Claude and makes images with
@@ -36,7 +36,7 @@ layout change in the app with Ctrl+Z.
 | http://localhost:4321/flip.html?issue=<issue>#p=12 | **Flipbook preview** (page-turn reader with zoom, thumbnails, page box, search, sound, full screen; live-reloads). In the studio: **📖 Preview** button |
 | `npm run check -- <issue>` | Lay out the issue in headless Chrome; report overflowing stories, missing images, frames outside bleed. Exit code 2 if something is wrong |
 | `npm run snap -- <issue> --pages 4-7` | Render pages to PNG in `exports/snaps/` — **Read these images to see your layout** |
-| `npm run pdf -- <issue> --mode digital\|print\|marks` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks) |
+| `npm run pdf -- <issue> --mode digital\|print\|marks [--out f.pdf] [--dpi 200] [--raw]` | Export PDF (digital = trim size; print = +3 mm bleed; marks = bleed + crop marks). Then runs `scripts/pdf_finish.py` (PyMuPDF): one /ActualText per word so Bangla copies cleanly in Chrome/Edge, an invisible full-width marker so Chrome's viewer reads narrow-column pages as horizontal lines, and pictures re-encoded as JPEG at `--dpi` (200 digital / 300 print). `--raw` skips it |
 | `npm run gen -- <issue> --prompt "…" --aspect 3:4 --size 2K [--frame f-id] [--ref assets/x.png]` | Generate an image with Nano Banana; `--frame` puts it into that image frame |
 | `python scripts/local_gen.py <issue> --frames f-a,f-b --variants 3` (or `--all`; `--place f-a=assets/gen/x.jpg`) | **Local GPU art** (stable-diffusion.cpp + Z-Image Turbo) from each frame's `prompt` + `style-prompt.txt`; writes `assets/gen/<frame>-s<seed>.jpg` + sidecar; review variants, then `--place` the best |
 | `npm run gen-briefs -- <issue> [--dry] [--all]` | Generate Nano Banana art for every image frame that has an art brief (`prompt`) and whose picture is empty/placeholder/interim; places it in the frame |
@@ -118,9 +118,14 @@ Long stories: add pages with a 2-column body frame using the same `story` until 
 - Other classes: `standfirst`, `credits-box` (editorial masthead column, `#### role` + name), `case-box`, `dossier-tag`,
   `caption`, `stamp`, `masthead`, `tagline`, `issue-line`, `coverline` (`##` = main cover story, `###` = others),
   `age-badge`, `editorial`, `teaser`, `big-number`, `dark-box`, `grain`, `light`, `center`; older `title`/`byline`/`hook` still work.
-- Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --blood --lantern`. Body font Tiro Bangla
-  (9.8 pt); headlines Noto Serif Bengali 900; display Galada (masthead, folio); sans Hind Siliguri.
+- Palette vars: `--ink --soot --charcoal --ash --fog --bone --paper --oxblood --blood --lantern` (reds are deliberately muted).
+  Text font **Kalpurush** (`magazine/fonts/kalpurush.ttf`, SIL OFL): the Unicode font in the SutonnyMJ style Anyadin uses
+  (SutonnyMJ itself is Bijoy/ANSI, so its text can't be copied). Body 9.8 pt; headlines Kalpurush regular 38 pt; bold Bangla
+  maps to Noto Serif Bengali Bold (fonts.css). Display Galada (masthead, folio). Paper texture = `magazine/paper.jpg`.
   Add new classes to `theme.css` rather than long inline `css`.
+- **PDF-safe CSS (copyable text):** no `text-shadow`, `-webkit-text-stroke`, `mix-blend-mode`, or `transform` on text, and no
+  synthesized bold (`font-synthesis: none`): Chrome turns them into duplicated text, outlines, or transparency groups that
+  Chrome's PDF viewer can't copy from. Art that should sink into the paper uses `filter: url(#ink)` (`.inked`), not multiply.
 
 ## Rules
 

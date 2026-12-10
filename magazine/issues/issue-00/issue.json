@@ -27,14 +27,12 @@
               "y": -3,
               "w": 186,
               "h": 256,
-              "src": "assets/gen/f-cover-art-s12.jpg",
+              "src": "assets/uploads/cover-storm-village.jpg",
               "fit": "cover",
-              "filter": {
-                "grayscale": 1
-              },
               "posY": 50,
-              "prompt": "A vast black mangrove river at night seen from low on the water, walls of twisted mangrove roots on both banks clawing out of the water, thick fog rolling between them. In the middle distance a half-sunken wooden country boat; on it only a row of dark hunched shadow shapes. Just under the water's surface beside the boat, an old hurricane lantern still glows, its light smeared by ripples. The top third of the frame is empty dark fog.",
-              "posX": 50
+              "prompt": "A Bangladeshi village dirt road at night in a monsoon storm, running beside a dark river; tin-roofed bamboo huts on the left, coconut palms and banana trees, a forked lightning bolt splitting the clouds, rain, puddles reflecting the flash, a lone rickshaw far down the road. The top third is dark storm cloud.",
+              "posX": 50,
+              "alt": "ঝড়ের রাতে নদীর ধারে গ্রামের কাঁচা রাস্তা"
             },
             {
               "id": "f-cover-fade-top",
@@ -81,9 +79,9 @@
               "id": "f-masthead",
               "type": "text",
               "x": 2,
-              "y": 9,
+              "y": 14,
               "w": 176,
-              "h": 52,
+              "h": 56,
               "text": "{{magazine.name}}",
               "className": "masthead center"
             },
@@ -149,7 +147,7 @@
               "y": 221,
               "w": 148,
               "h": 9,
-              "text": "**অন্ধকারনামা** · নমুনা সংখ্যা। সব ছবি স্থানীয় AI মডেলে (Z-Image) তৈরি; চরিত্রের মুখ ইচ্ছে করে দেখানো হয়নি।",
+              "text": "**ছায়াপথ** · নমুনা সংখ্যা। প্রচ্ছদ ছাড়া সব ছবি স্থানীয় AI মডেলে (Z-Image) তৈরি; চরিত্রের মুখ ইচ্ছে করে দেখানো হয়নি।",
               "className": "credits"
             }
           ]
@@ -165,7 +163,7 @@
               "y": 18,
               "w": 44,
               "h": 212,
-              "text": "#### সম্পাদনা\n\nঅন্ধকারনামা ডেস্ক\n\n#### অনুবাদ\n\nরহস্যলোক ডেস্ক\n\n#### অলংকরণ\n\nAI-সহায়তা (স্থানীয় মডেল)\n\n#### নকশা ও অঙ্গসজ্জা\n\nঅন্ধকারনামা স্টুডিও\n\n---\n\n<small>নমুনা সংখ্যা · {{issue.date}}। এই সংখ্যার সব ছবি কৃত্রিম বুদ্ধিমত্তার সহায়তায় তৈরি।</small>",
+              "text": "#### সম্পাদনা\n\nছায়াপথ ডেস্ক\n\n#### অনুবাদ\n\nরহস্যলোক ডেস্ক\n\n#### অলংকরণ\n\nAI-সহায়তা (স্থানীয় মডেল)\n\n#### নকশা ও অঙ্গসজ্জা\n\nছায়াপথ স্টুডিও\n\n---\n\n<small>নমুনা সংখ্যা · {{issue.date}}। এই সংখ্যার সব ছবি কৃত্রিম বুদ্ধিমত্তার সহায়তায় তৈরি।</small>",
               "className": "credits-box"
             },
             {
@@ -192,7 +190,7 @@
               "y": 124,
               "w": 99,
               "h": 106,
-              "text": "## নথিরক্ষকের নোট\n\nএই পত্রিকা হাতে নেওয়ার জন্য ধন্যবাদ। অন্ধকারনামা-র প্রতিটি পাতায় দুই রকম লেখা থাকবে: **গল্প**, যা আপনাকে ভয় দেখাবে, আর **নথি**, যা সেই ভয়কে প্রশ্ন করতে শেখাবে।\n\nএটি নমুনা সংখ্যা। লেআউট, ফন্ট, ছবি, সবই পরীক্ষামূলক। প্রতিটি গল্পের শুরুতে থাকবে একটি সাদা-কালো, আঁচড়কাটা ছবি; প্রতিটি নথির শেষে থাকবে সূত্র।\n\n> বাতি নিভিয়ে পড়ুন। তবে শেষ খেয়ায় উঠলে, ভুলেও গুনবেন না।\n\n— ন.",
+              "text": "## নথিরক্ষকের নোট\n\nএই পত্রিকা হাতে নেওয়ার জন্য ধন্যবাদ। ছায়াপথের প্রতিটি পাতায় দুই রকম লেখা থাকবে: **গল্প**, যা আপনাকে ভয় দেখাবে, আর **নথি**, যা সেই ভয়কে প্রশ্ন করতে শেখাবে।\n\nএটি নমুনা সংখ্যা। লেআউট, ফন্ট, ছবি, সবই পরীক্ষামূলক। প্রতিটি গল্পের শুরুতে থাকবে একটি সাদা-কালো, আঁচড়কাটা ছবি; প্রতিটি নথির শেষে থাকবে সূত্র।\n\n> বাতি নিভিয়ে পড়ুন। তবে শেষ খেয়ায় উঠলে, ভুলেও গুনবেন না।\n\n— ন.",
               "className": "editorial"
             }
           ]
@@ -940,7 +938,7 @@
               },
               "prompt": "Looking up a sheer ice-glazed cliff at night: the rock wall soars into an enormous sky crowded with cold stars and a faint Milky Way. Halfway up, the small dark shadow shape of a lone climber clings to a crack. Far below at the bottom of the frame, a dark valley with a few tiny windowless houses. Vertigo.",
               "posY": 50,
-              "className": "inked fade-l"
+              "className": "inked fade-r"
             },
             {
               "id": "f-ondho-s2",
@@ -1116,7 +1114,7 @@
               "y": 196,
               "w": 144,
               "h": 34,
-              "text": "পরের অমাবস্যায় আবার দেখা হবে।\n\nঅন্ধকারনামা · সংখ্যা ০১ · বৈশাখ ১৪৩৪",
+              "text": "পরের অমাবস্যায় আবার দেখা হবে।\n\nছায়াপথ · সংখ্যা ০১ · বৈশাখ ১৪৩৪",
               "className": "teaser center"
             }
           ]

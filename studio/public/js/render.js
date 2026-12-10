@@ -120,7 +120,28 @@ function renderFrame(f, i, ctx) {
  * Render one page.
  * ctx: {issue, mag, base, mode: "edit"|"print"}
  */
+/**
+ * SVG filters the theme refers to with `filter: url(#ink)`. "ink" turns a picture into dark
+ * ink whose opacity follows its darkness, so pale areas show the paper underneath. It looks
+ * like `mix-blend-mode: multiply` but, unlike a blend mode, does not make Chrome wrap the whole
+ * page (text included) in a PDF transparency group, which breaks copying text in Chrome's viewer.
+ */
+function ensureFilters() {
+  if (typeof document === "undefined" || document.getElementById("mag-filters")) return;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.id = "mag-filters";
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  // ink colour (warm black) + alpha = contrast * (1 - luminance)
+  svg.innerHTML = `<filter id="ink" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .075  0 0 0 0 .055  -.2255 -.7581 -.0765 0 1.03"/>
+  </filter>`;
+  document.body.append(svg);
+}
+
 export function renderPage(entry, ctx) {
+  ensureFilters();
   const { page, section, index } = entry;
   const { mag, issue, mode } = ctx;
   const side = sideOf(index);

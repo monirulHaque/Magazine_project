@@ -1,5 +1,5 @@
 /* ============================================================
-   অন্ধকারনামা — magazine theme
+   ছায়াপথ — magazine theme
    Shared by the studio canvas and the PDF export.
    Frame classes go in a frame's "className" (e.g. "headline", "label-tab").
    Page classes go in a page's "className" (e.g. "dark").
@@ -19,17 +19,17 @@
   --paper: #efe7d6;
   --paper-dark: #e3d7bf;
   --oxblood: #7a1418;
-  --oxblood-light: #c0565c;
-  --blood: #a3161b;
+  --oxblood-light: #b35a57;
+  --blood: #962420;
   --lantern: #b8842c;
-  --body: "Tiro Bangla", "Noto Serif Bengali", serif;
-  --serif-bold: "Noto Serif Bengali", "Tiro Bangla", serif;
-  --heavy: "Noto Serif Bengali", "Tiro Bangla", serif;
-  --sans: "Hind Siliguri", "Anek Bangla", sans-serif;
-  --cond: "Anek Bangla", "Hind Siliguri", sans-serif;
+  --body: "Kalpurush", "Tiro Bangla", "Noto Serif Bengali", serif;
+  --serif-bold: "Kalpurush", "Noto Serif Bengali", serif;
+  --heavy: "Kalpurush", "Noto Serif Bengali", serif;
+  --sans: "Kalpurush", "Hind Siliguri", sans-serif;
+  --cond: "Kalpurush", "Anek Bangla", sans-serif;
   --display: "Galada", "Tiro Bangla", serif;
   --type: "Special Elite", "Hind Siliguri", monospace;
-  /* aged paper: fine fibre noise + large soft stains */
+  /* aged paper: fine fibre noise + large soft stains (baked into paper.jpg; kept for re-baking) */
   --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --paper-stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='900'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }
@@ -42,14 +42,12 @@
   font-size: 9.8pt;
   line-height: 1.56;
   font-kerning: normal;
+  font-synthesis: none; /* never fake bold/italic: fake styles become uncopyable outlines in the PDF */
 }
+/* paper.jpg = the stain + fibre + vignette layers below, baked once into one small JPEG
+   (one shared picture in the PDF instead of a rasterised texture on every page) */
 .page:not(.dark):not(.plain) > .page-bg {
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse at center, transparent 55%, rgba(110, 80, 40, .16) 100%),
-    var(--paper-stain),
-    var(--paper-fibre);
-  background-size: 100% 100%, 100% 100%, 75mm 75mm;
+  background: var(--paper) url("paper.jpg") center / 100% 100% no-repeat;
 }
 .page.dark { color: var(--bone); }
 
@@ -64,10 +62,9 @@
 
 /* ---------- section tab on the outer edge (automatic, see magazine.json edgeLabel) ---------- */
 .edge-label span {
-  display: block; writing-mode: vertical-rl; transform: rotate(180deg);
+  display: block; writing-mode: sideways-lr; /* reads bottom-to-top; no transform (keeps the text out of a PDF group) */
   font: 600 9pt/1 var(--sans); letter-spacing: .03em; white-space: nowrap;
   background: var(--blood); color: #f6efe2; padding: 2.4mm 1.3mm 2.4mm 1.5mm;
-  box-shadow: 0 .3mm .8mm rgba(0,0,0,.25);
 }
 .edge-right { right: 0; }
 .edge-right span { border-radius: 0; padding-right: 2.2mm; }
@@ -99,8 +96,8 @@
 }
 .page.dark .pullquote { color: var(--oxblood-light); }
 .fig { margin: 2.5mm 0; break-inside: avoid; }
-.fig img { width: 100%; display: block; filter: grayscale(1) sepia(.18) contrast(1.05); mix-blend-mode: multiply; }
-.page.dark .fig img { mix-blend-mode: normal; }
+.fig img { width: 100%; display: block; filter: url(#ink); }
+.page.dark .fig img { filter: grayscale(1) sepia(.18) contrast(1.05); }
 .fig figcaption { font: 7pt/1.35 var(--sans); color: var(--ash); margin-top: 1mm; }
 .dropcap {
   float: left; font-family: var(--heavy); font-weight: 900; font-size: 3.3em; line-height: .9;
@@ -122,13 +119,12 @@
 .label-tab p { width: max-content; background: var(--blood); color: #f7efe2; padding: 1.6mm 3mm 1.3mm; box-shadow: .5mm .5mm 0 rgba(0,0,0,.2); }
 .label-tab strong { font: 700 9pt/1 var(--sans); background: #1b1816; color: #f7efe2; margin: -1.6mm -3mm -1.3mm 3mm; padding: 1.6mm 2.5mm 1.3mm; }
 .label-tab.right p { margin-left: auto; }
-/* heavy red headline with a dark outline */
-.headline > .frame-content { font: 900 36pt/1.08 var(--heavy); color: var(--blood); letter-spacing: -.005em; }
+/* red headline in Kalpurush (Sutonny style, like Anyadin's headlines) */
+.headline > .frame-content { font: 400 38pt/1.08 var(--heavy); color: var(--blood); letter-spacing: -.005em; }
 .headline.big > .frame-content { font-size: 46pt; }
 .headline.small > .frame-content { font-size: 26pt; }
-.headline h1, .headline h2, .headline p { font: inherit; margin: 0; -webkit-text-stroke: .45pt #250707; paint-order: stroke fill; text-shadow: .5mm .6mm 0 rgba(40, 10, 10, .18); }
-.page.dark .headline > .frame-content { color: #c8282d; }
-.page.dark .headline h1, .page.dark .headline p { -webkit-text-stroke-color: #000; text-shadow: 0 0 3mm rgba(0,0,0,.8); }
+.headline h1, .headline h2, .headline p { font: inherit; margin: 0; }
+.page.dark .headline > .frame-content { color: #b3332f; }
 .author-line p { font: 700 12.5pt/1.25 var(--heavy); color: #1b1816; margin: 0; }
 .author-line.small p { font-size: 9pt; font-weight: 600; line-height: 1.4; color: #3a3530; }
 .page.dark .author-line p { color: var(--bone); }
@@ -139,9 +135,11 @@
 .standfirst p::first-line { color: var(--blood); }
 
 /* ---------- art on paper ---------- */
-/* "inked": art is printed into the paper (multiply) with a faint sepia, so pale areas take the paper tone */
-.frame.inked { mix-blend-mode: multiply; }
-.frame.inked .frame-img { filter: grayscale(1) sepia(.22) contrast(1.06); }
+/* "inked": art is printed into the paper: the #ink SVG filter (render.js) turns it into warm-black ink
+   whose opacity follows its darkness, so pale areas take the paper tone. (Not mix-blend-mode: a blend
+   mode makes Chrome wrap the page's text in a PDF group, and Chrome's viewer can't copy text from those.) */
+.frame.inked .frame-img { filter: url(#ink); }
+.page.dark .frame.inked .frame-img { filter: grayscale(1) sepia(.22) contrast(1.06); }
 /* soft edges: the art dissolves into the page instead of sitting in a hard box */
 .frame.fade-b { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 99%); mask-image: linear-gradient(to bottom, #000 58%, transparent 99%); }
 .frame.fade-t { -webkit-mask-image: linear-gradient(to top, #000 58%, transparent 99%); mask-image: linear-gradient(to top, #000 58%, transparent 99%); }
@@ -172,16 +170,16 @@
 .center { text-align: center; }
 
 /* ---------- cover ---------- */
-.masthead p, .masthead h1 { font: 400 100pt/.95 var(--display); color: #c41e24; margin: 0; letter-spacing: 0; -webkit-text-stroke: .8pt #1a0303; paint-order: stroke fill; text-shadow: 0 1mm 4mm rgba(0,0,0,.7); }
-.tagline p { font: 600 9pt/1.3 var(--sans); color: var(--bone); letter-spacing: .1em; margin: 0; text-shadow: 0 0 2mm #000; }
-.issue-line p { font: 600 8pt/1.3 var(--sans); color: var(--bone); letter-spacing: .04em; margin: 0; text-shadow: 0 0 2mm #000; }
-.issue-line strong { color: #e0474c; }
+.masthead p, .masthead h1 { font: 400 118pt/.95 var(--display); color: #ad2a26; margin: 0; letter-spacing: 0; }
+.tagline p { font: 600 9pt/1.3 var(--sans); color: var(--bone); letter-spacing: .1em; margin: 0; }
+.issue-line p { font: 600 8pt/1.3 var(--sans); color: var(--bone); letter-spacing: .04em; margin: 0; }
+.issue-line strong { color: #c8524c; }
 .coverline { text-align: right; }
-.coverline h3 { font: 900 16pt/1.12 var(--heavy); color: #f1e8d6; margin: 0 0 .6mm; -webkit-text-stroke: .3pt #000; paint-order: stroke fill; text-shadow: 0 0 2.5mm rgba(0,0,0,.9); }
-.coverline h3 em, .coverline h2 em { color: #e0353b; }
-.coverline h2 { font: 900 30pt/1.02 var(--heavy); color: #d4242a; margin: 2mm 0 .5mm; -webkit-text-stroke: .5pt #1a0303; paint-order: stroke fill; text-shadow: 0 0 3mm rgba(0,0,0,.9); }
-.coverline p { font: 500 9pt/1.35 var(--sans); color: #d8d0c0; margin: 0 0 3mm; text-shadow: 0 0 2mm #000; }
-.coverline strong { color: #e0474c; }
+.coverline h3 { font: 900 16pt/1.12 var(--heavy); color: #f1e8d6; margin: 0 0 .6mm; }
+.coverline h3 em, .coverline h2 em { color: #c4433d; }
+.coverline h2 { font: 900 30pt/1.02 var(--heavy); color: #b5302b; margin: 2mm 0 .5mm; }
+.coverline p { font: 500 9pt/1.35 var(--sans); color: #d8d0c0; margin: 0 0 3mm; }
+.coverline strong { color: #c8524c; }
 .age-badge p { font: 700 8pt/1 var(--sans); color: var(--bone); border: 1pt solid var(--bone); border-radius: 50%; width: 9mm; height: 9mm; display: flex; align-items: center; justify-content: center; margin: 0; }
 
 /* ---------- editorial page ---------- */
@@ -228,6 +226,6 @@
 .img-caption { padding: 1.5mm 2mm; background: linear-gradient(transparent, rgba(0,0,0,.65)); color: var(--bone); font: 7pt/1.3 var(--sans); }
 .img-caption p { margin: 0; }
 .grain::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
   background-image: radial-gradient(rgba(0,0,0,.6) .5px, transparent .6px); background-size: 1.2mm 1.2mm;
 }

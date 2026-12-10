@@ -1,7 +1,7 @@
 {
   "name": "andhakarnama-studio",
   "version": "0.1.0",
-  "description": "Layout studio for the অন্ধকারনামা magazine",
+  "description": "Layout studio for the ছায়াপথ magazine",
   "scripts": {
     "studio": "node studio/start.mjs --open",
     "serve": "node studio/start.mjs",
